@@ -84,8 +84,6 @@ namespace ExFillZone.Gameplay.UI
         {
             if (InventoryMenuController.IsOpen) return;
 
-            UpdateCrosshairPosition();
-
             bool aiming =
                 playerAim.IsAiming;
 
@@ -97,6 +95,11 @@ namespace ExFillZone.Gameplay.UI
                     aiming
                 );
             }
+        }
+
+        private void LateUpdate()
+        {
+            if (!InventoryMenuController.IsOpen) UpdateCrosshairPosition();
         }
 
         private void FindPlayer()
@@ -135,7 +138,7 @@ namespace ExFillZone.Gameplay.UI
             RectTransformUtility
                 .ScreenPointToLocalPointInRectangle(
                     canvasRect,
-                    input.MouseScreenPosition,
+                    playerAim.EffectiveScreenPosition,
                     null,
                     out localPosition
                 );
