@@ -448,6 +448,7 @@ GameObject:
   - component: {fileID: 2196159424988499208}
   - component: {fileID: 4040166687978956338}
   - component: {fileID: 2483304281910024669}
+  - component: {fileID: 8744826619551704089}
   m_Layer: 0
   m_Name: R90_SG
   m_TagString: Untagged
@@ -552,6 +553,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1369411795653997652, guid: 64a41e77e9c9ab44c905d9a16639edfb, type: 3}
+--- !u!114 &8744826619551704089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9068719907828688270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25c948eae677f1f48abc45c6accfb9d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.AI.Shared.Stimuli.GunshotEmitter
+  director: {fileID: 0}
+  hearingRadius: 16
+  investigationRadius: 6
 --- !u!1001 &5711832448276512101
 PrefabInstance:
   m_ObjectHideFlags: 0

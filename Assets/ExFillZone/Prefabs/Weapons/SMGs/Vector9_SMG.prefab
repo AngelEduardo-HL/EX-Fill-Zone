@@ -250,8 +250,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.AI.Shared.Stimuli.GunshotEmitter
   director: {fileID: 0}
-  hearingRadius: 22
-  investigationRadius: 8
+  hearingRadius: 18
+  investigationRadius: 5
 --- !u!114 &6097129323939914155
 MonoBehaviour:
   m_ObjectHideFlags: 0
