@@ -1,3 +1,4 @@
+using System;
 using ExFillZone.AI.Shared.Stimuli;
 using ExFillZone.Gameplay.Combat;
 using Unity.Cinemachine;
@@ -23,6 +24,8 @@ namespace ExFillZone.Gameplay.Player
         private PlayerInputReader inputReader;
         private PlayerAimController aimController;
         private PlayerAmmo ammo;
+        private WeaponFireController fireController;
+        private Func<bool> fireAction;
 
         [Header("Camera Feedback")]
         [SerializeField] private CinemachineImpulseSource impulseSource;
@@ -40,6 +43,9 @@ namespace ExFillZone.Gameplay.Player
             {
                 weapon = GetComponentInChildren<ProjectileWeapon>();
             }
+
+            if (weapon != null) fireController = weapon.GetComponent<WeaponFireController>();
+            fireAction = TryShoot;
 
             if (impulseSource == null)
             {
@@ -67,36 +73,40 @@ namespace ExFillZone.Gameplay.Player
         {
             if (!aimController.IsAiming)
             {
+                fireController?.CancelTrigger();
                 return;
             }
 
-            if (inputReader.FirePressed)
-            {
-                Shoot();
-            }
+            if (fireController != null && fireController.isActiveAndEnabled)
+                fireController.TickTrigger(inputReader.FirePressed, inputReader.FireHeld, fireAction);
+            else if (inputReader.FirePressed)
+                TryShoot();
         }
 
-        private void Shoot()
+        private bool TryShoot()
         {
-            if (!ammo.UseAmmo())
-            {
-                Debug.Log("Sin munición.");
-                return;
-            }
+            bool useTestAmmo = fireController != null && fireController.isActiveAndEnabled && fireController.UnlimitedTestAmmo;
+            if (!useTestAmmo && !ammo.HasAmmo) return false;
 
-            Vector3 direction =
-                aimController.AimDirection;
+            Vector3 direction = aimController.GetShotDirection(muzzle.position);
+            Vector3 origin = muzzle.position + direction * 0.05f;
 
-            Vector3 origin =
-                muzzle.position +
-                direction * 0.05f;
+            if (!weapon.Fire(origin, direction)) return false;
 
-            // Disparo físico.
-            weapon.Fire(origin, direction);
-            // Emitir estímulo de disparo.
+            if (!useTestAmmo) ammo.UseAmmo();
+
             gunshotEmitter?.Emit(muzzle.position);
-            // Agitar la cámara.
             impulseSource?.GenerateImpulseWithForce(shakeForce);
+
+            if (fireController != null && fireController.isActiveAndEnabled)
+                aimController.ApplyRecoil(fireController.GetRecoilKick(), fireController.MaxRecoilOffset, fireController.RecoveryTime);
+
+            return true;
+        }
+
+        private void OnDisable()
+        {
+            fireController?.CancelTrigger();
         }
     }
 }
