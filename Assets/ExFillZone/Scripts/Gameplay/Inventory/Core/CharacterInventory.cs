@@ -14,6 +14,13 @@ namespace ExFillZone.Gameplay.Inventory
         [Header("Runtime Inventory")]
         [SerializeReference] private InventoryGrid pockets;
 
+        public int SelectedWeaponSlot { get; private set; } = 1;
+
+        public void SelectWeapon(int slot)
+        {
+            if (slot == 1 || slot == 2) SelectedWeaponSlot = slot;
+        }
+
         public InventoryGrid Pockets => pockets;
         public EquipmentLoadout Equipment => equipment;
 

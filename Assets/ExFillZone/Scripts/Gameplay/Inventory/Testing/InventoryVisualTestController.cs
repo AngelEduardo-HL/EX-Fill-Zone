@@ -1,3 +1,4 @@
+using ExFillZone.Gameplay.Player;
 using UnityEngine;
 
 namespace ExFillZone.Gameplay.Inventory
@@ -88,6 +89,9 @@ namespace ExFillZone.Gameplay.Inventory
             playerPanels.Bind(character);
             equipmentPanel.Bind(character);
             groundView.ShowGrid(ground);
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null && player.TryGetComponent(out PlayerShooter shooter)) shooter.BindInventory(character);
 
             Debug.Log($"[VisualTest] Rig: {rigEquipped}, Backpack: {backpackEquipped}", this);
             Debug.Log($"[VisualTest] Helmet: {helmetEquipped}, BodyArmor: {armorEquipped}", this);

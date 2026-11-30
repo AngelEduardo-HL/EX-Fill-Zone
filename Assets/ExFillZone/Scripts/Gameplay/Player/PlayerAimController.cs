@@ -43,6 +43,13 @@ namespace ExFillZone.Gameplay.Player
             }
         }
 
+        public void ClearRecoil()
+        {
+            recoilOffset = Vector2.zero;
+            recoveryStart = Vector2.zero;
+            recoveryElapsed = 0f;
+        }
+
         public void ApplyRecoil(Vector2 kick, float maximumOffset, float recoveryTime)
         {
             recoilOffset = Vector2.ClampMagnitude(recoilOffset + kick, Mathf.Max(0f, maximumOffset));

@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using ExFillZone.AI.Shared.Stimuli;
 using ExFillZone.Gameplay.Combat;
+using ExFillZone.Gameplay.Inventory;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -12,68 +14,99 @@ namespace ExFillZone.Gameplay.Player
     public sealed class PlayerShooter : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField] 
-        private ProjectileWeapon weapon;
+        [SerializeField] private ProjectileWeapon weapon;
+        [SerializeField] private Transform muzzle;
+        [SerializeField] private GunshotEmitter gunshotEmitter;
+        [SerializeField] private Transform weaponSocket;
 
-        [SerializeField]
-        private Transform muzzle;
-
-        [SerializeField]
-        private GunshotEmitter gunshotEmitter;
+        [Header("Camera Feedback")]
+        [SerializeField] private CinemachineImpulseSource impulseSource;
+        [SerializeField, Min(0f)] private float shakeForce = 0.15f;
 
         private PlayerInputReader inputReader;
         private PlayerAimController aimController;
         private PlayerAmmo ammo;
         private WeaponFireController fireController;
         private Func<bool> fireAction;
-
-        [Header("Camera Feedback")]
-        [SerializeField] private CinemachineImpulseSource impulseSource;
-        [SerializeField, Min(0f)] private float shakeForce = 0.15f;
+        private CharacterInventory inventory;
+        private ItemInstance activeItem;
+        private ItemInstance cachedPrimary;
+        private ItemInstance cachedSecondary;
+        private readonly Dictionary<ItemInstance, GameObject> equippedModels = new Dictionary<ItemInstance, GameObject>();
+        private readonly List<ItemInstance> removedItems = new List<ItemInstance>(2);
+        private bool inventoryManaged;
+        private GameObject activeModel;
 
         private void Awake()
         {
             inputReader = GetComponent<PlayerInputReader>();
-
             aimController = GetComponent<PlayerAimController>();
-
             ammo = GetComponent<PlayerAmmo>();
-
-            if (weapon == null)
-            {
-                weapon = GetComponentInChildren<ProjectileWeapon>();
-            }
-
-            if (weapon != null) fireController = weapon.GetComponent<WeaponFireController>();
             fireAction = TryShoot;
+            if (weaponSocket == null) weaponSocket = transform.Find("WeaponSocket");
 
-            if (impulseSource == null)
+            if (weapon == null) weapon = GetComponentInChildren<ProjectileWeapon>();
+            if (weapon != null)
             {
-                impulseSource = GetComponentInChildren<CinemachineImpulseSource>();
+                fireController = weapon.GetComponent<WeaponFireController>();
+                if (muzzle == null) muzzle = FindMuzzle(weapon.gameObject);
+                if (gunshotEmitter == null) gunshotEmitter = weapon.GetComponentInChildren<GunshotEmitter>();
+                if (impulseSource == null) impulseSource = weapon.GetComponentInChildren<CinemachineImpulseSource>();
+                activeModel = weapon.gameObject;
+            }
+        }
+
+        private void Start()
+        {
+            if (!inventoryManaged && GetComponent<CharacterInventory>() is CharacterInventory character)
+                BindInventory(character);
+        }
+
+        // The inventory test lives on a different scene object, so it explicitly binds its inventory here.
+        public void BindInventory(CharacterInventory character)
+        {
+            if (character == null || (inventoryManaged && inventory == character)) return;
+            if (weaponSocket == null)
+            {
+                Debug.LogError("[PlayerShooter] Missing WeaponSocket.", this);
+                return;
             }
 
-            if (muzzle == null && weapon != null)
+            if (!inventoryManaged && activeModel != null)
             {
-                muzzle = weapon.transform;
+                activeModel.SetActive(false);
+                Destroy(activeModel);
             }
 
-            if (gunshotEmitter == null)
-            {
-                gunshotEmitter = GetComponentInChildren<GunshotEmitter>();
-            }
+            ClearWeapon();
+            foreach (GameObject model in equippedModels.Values)
+                if (model != null) Destroy(model);
 
-            if (weapon == null || muzzle == null || gunshotEmitter == null)
-            {
-                Debug.LogError("PlayerShooter necesita Weapon, Muzzle y GunshotEmitter.", this);
-                enabled = false;
-            }
+            equippedModels.Clear();
+            inventory = character;
+            inventoryManaged = true;
+            activeItem = null;
+            cachedPrimary = null;
+            cachedSecondary = null;
+            SyncInventoryWeapon();
         }
 
         private void Update()
         {
-            if (!aimController.IsAiming)
+            if (inventoryManaged && inventory != null)
             {
-                fireController?.CancelTrigger();
+                if (!InventoryMenuController.IsOpen)
+                {
+                    if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1)) inventory.SelectWeapon(1);
+                    if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2)) inventory.SelectWeapon(2);
+                }
+
+                SyncInventoryWeapon();
+            }
+
+            if (!aimController.IsAiming || weapon == null || muzzle == null)
+            {
+                if (fireController != null) fireController.CancelTrigger();
                 return;
             }
 
@@ -83,21 +116,100 @@ namespace ExFillZone.Gameplay.Player
                 TryShoot();
         }
 
+        private void SyncInventoryWeapon()
+        {
+            ItemInstance primary = inventory.Equipment.GetItem(EquipmentSlotType.PrimaryWeapon);
+            ItemInstance secondary = inventory.Equipment.GetItem(EquipmentSlotType.SecondaryWeapon);
+
+            if (!ReferenceEquals(primary, cachedPrimary) || !ReferenceEquals(secondary, cachedSecondary))
+            {
+                cachedPrimary = primary;
+                cachedSecondary = secondary;
+                removedItems.Clear();
+                foreach (var pair in equippedModels)
+                    if (!ReferenceEquals(pair.Key, primary) && !ReferenceEquals(pair.Key, secondary))
+                        removedItems.Add(pair.Key);
+
+                foreach (ItemInstance removed in removedItems)
+                {
+                    GameObject model = equippedModels[removed];
+                    if (model != null)
+                    {
+                        model.SetActive(false);
+                        Destroy(model);
+                    }
+                    equippedModels.Remove(removed);
+                }
+            }
+
+            ItemInstance selected = inventory.SelectedWeaponSlot == 1 ? primary : secondary;
+            if (ReferenceEquals(selected, activeItem)) return;
+
+            if (activeModel != null) activeModel.SetActive(false);
+            ClearWeapon();
+            activeItem = selected;
+            if (selected?.Definition == null) return;
+
+            GameObject prefab = selected.Definition.EquippedPrefab;
+            if (prefab == null)
+            {
+                Debug.LogWarning("[PlayerShooter] Missing equipped prefab: " + selected.Definition.DisplayName, this);
+                return;
+            }
+
+            if (!equippedModels.TryGetValue(selected, out GameObject modelInstance) || modelInstance == null)
+            {
+                modelInstance = Instantiate(prefab, weaponSocket, false);
+                modelInstance.transform.localPosition = Vector3.zero;
+                // Preserve the model's authored rotation and scale, including the tested Vector9.
+                foreach (Collider collider in modelInstance.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
+                equippedModels[selected] = modelInstance;
+            }
+
+            activeModel = modelInstance;
+            activeModel.SetActive(true);
+            weapon = activeModel.GetComponentInChildren<ProjectileWeapon>();
+            muzzle = FindMuzzle(activeModel);
+            fireController = weapon != null ? weapon.GetComponent<WeaponFireController>() : null;
+            gunshotEmitter = activeModel.GetComponentInChildren<GunshotEmitter>();
+            impulseSource = activeModel.GetComponentInChildren<CinemachineImpulseSource>();
+
+            if (weapon == null || muzzle == null)
+                Debug.LogWarning("[PlayerShooter] Weapon or Muzzle missing: " + selected.Definition.DisplayName, this);
+        }
+
+        private static Transform FindMuzzle(GameObject root)
+        {
+            foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
+                if (child.name == "Muzzle") return child;
+            return null;
+        }
+
+        private void ClearWeapon()
+        {
+            if (fireController != null) fireController.CancelTrigger();
+            weapon = null;
+            muzzle = null;
+            gunshotEmitter = null;
+            impulseSource = null;
+            fireController = null;
+            activeModel = null;
+            if (aimController != null) aimController.ClearRecoil();
+        }
+
         private bool TryShoot()
         {
+            if (weapon == null || muzzle == null || !weapon.isActiveAndEnabled) return false;
             bool useTestAmmo = fireController != null && fireController.isActiveAndEnabled && fireController.UnlimitedTestAmmo;
             if (!useTestAmmo && !ammo.HasAmmo) return false;
 
             Vector3 direction = aimController.GetShotDirection(muzzle.position);
             Vector3 origin = muzzle.position + direction * 0.05f;
-
             if (!weapon.Fire(origin, direction)) return false;
 
             if (!useTestAmmo) ammo.UseAmmo();
-
-            gunshotEmitter?.Emit(muzzle.position);
-            impulseSource?.GenerateImpulseWithForce(shakeForce);
-
+            if (gunshotEmitter != null) gunshotEmitter.Emit(muzzle.position);
+            if (impulseSource != null) impulseSource.GenerateImpulseWithForce(shakeForce);
             if (fireController != null && fireController.isActiveAndEnabled)
                 aimController.ApplyRecoil(fireController.GetRecoilKick(), fireController.MaxRecoilOffset, fireController.RecoveryTime);
 
@@ -106,7 +218,7 @@ namespace ExFillZone.Gameplay.Player
 
         private void OnDisable()
         {
-            fireController?.CancelTrigger();
+            if (fireController != null) fireController.CancelTrigger();
         }
     }
 }

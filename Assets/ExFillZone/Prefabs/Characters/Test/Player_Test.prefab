@@ -1082,6 +1082,7 @@ MonoBehaviour:
   muzzle: {fileID: 1387922892829675982}
   gunshotEmitter: {fileID: 208556455219990814}
   impulseSource: {fileID: 6441815004164223577}
+  weaponSocket: {fileID: 3802923710346301588}
   shakeForce: 0.15
 --- !u!114 &7843273495718228726
 MonoBehaviour:

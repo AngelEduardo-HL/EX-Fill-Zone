@@ -63,6 +63,7 @@ namespace ExFillZone.Gameplay.Inventory
         public void Bind(CharacterInventory character)
         {
             inventory = character;
+            if (inventory != null && selectedSlot != inventory.SelectedWeaponSlot) SetImmediate(inventory.SelectedWeaponSlot);
             RefreshWeapons();
         }
 
@@ -91,16 +92,15 @@ namespace ExFillZone.Gameplay.Inventory
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1))
-                SelectWeapon(1);
-
-            if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2))
-                SelectWeapon(2);
+            if (inventory != null && selectedSlot != inventory.SelectedWeaponSlot)
+                SelectWeapon(inventory.SelectedWeaponSlot);
         }
 
         public void SelectWeapon(int slot)
         {
-            if (slot != 1 && slot != 2 || selectedSlot == slot) return;
+            if (slot != 1 && slot != 2) return;
+            inventory?.SelectWeapon(slot);
+            if (selectedSlot == slot) return;
 
             selectedSlot = slot;
             KillTweens();
