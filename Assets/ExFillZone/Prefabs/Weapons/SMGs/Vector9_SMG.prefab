@@ -128,6 +128,7 @@ GameObject:
   - component: {fileID: 7856136846115768757}
   - component: {fileID: 6097129323939914155}
   - component: {fileID: 3929257318317517554}
+  - component: {fileID: 7000000000000021401}
   m_Layer: 0
   m_Name: Vector9_SMG
   m_TagString: Untagged
@@ -920,3 +921,26 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7590065184366879072, guid: 2e2554fd8da24b841a454dbcf6135dc5, type: 3}
+--- !u!114 &7000000000000021401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961737112951054865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93dbe1a8278b4d61a6c20f58b074a9e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Combat.WeaponFireController
+  fireMode: 2
+  shotsPerSecond: 6
+  shotsPerBurst: 3
+  timeBetweenBursts: 0.4
+  repeatBurstWhileHeld: 0
+  horizontalRecoil: 5
+  verticalRecoil: 14
+  randomizeHorizontal: 1
+  maxRecoilOffset: 150
+  recoveryTime: 0.5
+  unlimitedTestAmmo: 1
