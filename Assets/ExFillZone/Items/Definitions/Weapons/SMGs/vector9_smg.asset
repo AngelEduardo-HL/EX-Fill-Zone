@@ -16,9 +16,9 @@ MonoBehaviour:
   displayName: VECTOR 9
   category: 4
   description: 
-  gridSize: {x: 4, y: 2}
-  weight: 3.5
-  value: 2500
+  gridSize: {x: 3, y: 2}
+  weight: 2.5
+  value: 25000
   maxStack: 1
   maxDurability: 100
   icon: {fileID: 21300000, guid: 8d1c64a334138fd4fb2e27881f089255, type: 3}

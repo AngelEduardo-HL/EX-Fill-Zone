@@ -20,7 +20,7 @@ MonoBehaviour:
   weight: 3.6
   value: 46000
   maxStack: 1
-  maxDurability: 0
+  maxDurability: 100
   icon: {fileID: 21300000, guid: bfa6ce1af63843544a484baaee022cf0, type: 3}
   worldPrefab: {fileID: 0}
   equippedPrefab: {fileID: 0}

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f36d978345ae6e9468e57fb768065c52, type: 3}
+  m_Name: ks23_sg
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Inventory.ItemDefinition
+  itemId: ks23_sg
+  displayName: KS23
+  category: 4
+  description: 
+  gridSize: {x: 6, y: 1}
+  weight: 3.76
+  value: 65000
+  maxStack: 1
+  maxDurability: 100
+  icon: {fileID: 21300000, guid: 8040af69442797e448c88ab4aa6d064c, type: 3}
+  worldPrefab: {fileID: 0}
+  equippedPrefab: {fileID: 0}

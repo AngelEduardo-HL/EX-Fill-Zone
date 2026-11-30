@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f36d978345ae6e9468e57fb768065c52, type: 3}
+  m_Name: mp5_smg
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Inventory.ItemDefinition
+  itemId: mp5_smg
+  displayName: MP5
+  category: 4
+  description: 
+  gridSize: {x: 4, y: 2}
+  weight: 2.7
+  value: 18000
+  maxStack: 1
+  maxDurability: 100
+  icon: {fileID: 21300000, guid: 4a95f81f0d0468a4487e738231ab3a9b, type: 3}
+  worldPrefab: {fileID: 0}
+  equippedPrefab: {fileID: 0}
