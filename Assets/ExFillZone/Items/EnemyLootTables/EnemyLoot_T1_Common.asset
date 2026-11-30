@@ -33,10 +33,12 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: de9b5608853d58508022e69608bd3bfc, type: 2}
       weight: 100
   primaryWeapons:
-    rollChance: 50
+    rollChance: 100
     entries:
     - item: {fileID: 11400000, guid: 6c8f63aff467b7041820d5999c81ebd0, type: 2}
-      weight: 100
+      weight: 50
+    - item: {fileID: 11400000, guid: fd5b0a5f99c1a824f896e02f06cbdb4d, type: 2}
+      weight: 50
   secondaryWeapons:
     rollChance: 50
     entries:
