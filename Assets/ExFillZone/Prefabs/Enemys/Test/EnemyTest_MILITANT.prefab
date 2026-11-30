@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4722818674454514192}
-  - component: {fileID: 7000000000000000000}
   m_Layer: 0
   m_Name: Fill Area
   m_TagString: Untagged
@@ -851,10 +850,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2215914072633437835}
   - {fileID: 7552035656381043657}
   - {fileID: 794194424683089902}
   - {fileID: 7137140542474851378}
-  - {fileID: 3491412035069204790}
   - {fileID: 9158774964187866553}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1019,6 +1018,13 @@ MonoBehaviour:
   director: {fileID: 0}
   gunshotPriority: 60
   investigationTime: 2.5
+  maxTravelTime: 10
+  maxSearchPoints: 5
+  minInspectTime: 2
+  maxInspectTime: 4
+  lookAroundSpeed: 65
+  returnHomeChance: 0.5
+  returnHomeTimeout: 25
 --- !u!114 &5215573625886253422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1122,6 +1128,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Enemies.EnemyLoadoutGenerator
   profile: {fileID: 11400000, guid: 37a3026aa73b7f04fb466a16430848b8, type: 2}
   lootTableOverride: {fileID: 0}
+--- !u!114 &7000000000000000501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6011252803969196441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76d2a43a89e4d65b7c1872ed5964f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.AI.Enemy.Combat.EnemyCombatTactics
+  loadoutGenerator: {fileID: 1139272526004552011}
+  shooter: {fileID: 130090420713302198}
+  militant:
+    preferredDistance: 6
+    retreatDistance: 2.2
+    decisionInterval: 0.45
+    strafeDistance: 0
+    strafeInterval: 2
+    speedMultiplier: 1
+  marksman:
+    preferredDistance: 8.5
+    retreatDistance: 7.5
+    decisionInterval: 0.4
+    strafeDistance: 0
+    strafeInterval: 2
+    speedMultiplier: 0.9
+  assault:
+    preferredDistance: 2.4
+    retreatDistance: 0
+    decisionInterval: 0.2
+    strafeDistance: 2.3
+    strafeInterval: 1.2
+    speedMultiplier: 1.4
+  hunter:
+    preferredDistance: 6.5
+    retreatDistance: 4
+    decisionInterval: 0.25
+    strafeDistance: 4.5
+    strafeInterval: 1.8
+    speedMultiplier: 1.2
+  navMeshSampleDistance: 2
+  distanceTolerance: 0.75
+  logTacticalChanges: 1
+  currentTactic: Inactive
 --- !u!1 &6101293466445752823
 GameObject:
   m_ObjectHideFlags: 0
@@ -1505,6 +1557,38 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8509072525597540277
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2215914072633437835}
+  m_Layer: 0
+  m_Name: WeaponSocket
+  m_TagString: Untagged
+  m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2215914072633437835
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8509072525597540277}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.70515, y: -0.07011998, z: -0.048150003}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3491412035069204790}
+  m_Father: {fileID: 1938187373185866127}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8940409491307806667
 GameObject:
   m_ObjectHideFlags: 0
@@ -1542,19 +1626,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1938187373185866127}
+    m_TransformParent: {fileID: 2215914072633437835}
     m_Modifications:
     - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.71500003
+      value: 0.009850025
       objectReference: {fileID: 0}
     - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.07011998
       objectReference: {fileID: 0}
     - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.50000006
+      value: 0.54815006
       objectReference: {fileID: 0}
     - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1614,49 +1698,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3678a3ddb3464824d898b22dab1d56b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Combat.ProjectileWeapon
---- !u!114 &7000000000000000501
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6011252803969196441}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b76d2a43a89e4d65b7c1872ed5964f23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.AI.Enemy.Combat.EnemyCombatTactics
-  loadoutGenerator: {fileID: 1139272526004552011}
-  shooter: {fileID: 130090420713302198}
-  militant:
-    preferredDistance: 6
-    retreatDistance: 2.2
-    decisionInterval: 0.45
-    strafeDistance: 0
-    strafeInterval: 2
-    speedMultiplier: 1
-  marksman:
-    preferredDistance: 8.5
-    retreatDistance: 7.5
-    decisionInterval: 0.4
-    strafeDistance: 0
-    strafeInterval: 2
-    speedMultiplier: 0.9
-  assault:
-    preferredDistance: 2.4
-    retreatDistance: 0
-    decisionInterval: 0.2
-    strafeDistance: 2.3
-    strafeInterval: 1.2
-    speedMultiplier: 1.4
-  hunter:
-    preferredDistance: 6.5
-    retreatDistance: 4
-    decisionInterval: 0.25
-    strafeDistance: 4.5
-    strafeInterval: 1.8
-    speedMultiplier: 1.2
-  navMeshSampleDistance: 2
-  distanceTolerance: 0.75
-  logTacticalChanges: 1
-  currentTactic: Inactive
