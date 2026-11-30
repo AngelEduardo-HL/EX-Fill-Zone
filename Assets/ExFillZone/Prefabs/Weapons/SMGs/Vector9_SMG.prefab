@@ -145,7 +145,7 @@ Transform:
   m_GameObject: {fileID: 961737112951054865}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0000010325952, y: -0.7071045, z: -0.0000010326005, w: 0.70710915}
-  m_LocalPosition: {x: 0.6683067, y: 0.027926564, z: 0.21414553}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 2.2, y: 2.8, z: 4.2}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -325,6 +325,29 @@ MonoBehaviour:
     DissipationDistance: 100
     PropagationSpeed: 343
   DefaultVelocity: {x: -1, y: -1, z: -1}
+--- !u!114 &7000000000000021401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961737112951054865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93dbe1a8278b4d61a6c20f58b074a9e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Combat.WeaponFireController
+  fireMode: 2
+  shotsPerSecond: 6
+  shotsPerBurst: 3
+  timeBetweenBursts: 0.4
+  repeatBurstWhileHeld: 0
+  horizontalRecoil: 5
+  verticalRecoil: 14
+  randomizeHorizontal: 1
+  maxRecoilOffset: 150
+  recoveryTime: 0.5
+  unlimitedTestAmmo: 1
 --- !u!1 &2055398948327250361
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,7 +486,7 @@ Transform:
   m_GameObject: {fileID: 3418657662940230334}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0000010325953, y: -0.70710456, z: -0.0000010326004, w: -0.7071091}
-  m_LocalPosition: {x: 0.463, y: 0.064, z: 0.169}
+  m_LocalPosition: {x: 0.41754743, y: 0.0639999, z: 0.002333181}
   m_LocalScale: {x: 2.3611853, y: 3.2083318, z: 0.9285712}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -921,26 +944,3 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7590065184366879072, guid: 2e2554fd8da24b841a454dbcf6135dc5, type: 3}
---- !u!114 &7000000000000021401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 961737112951054865}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 93dbe1a8278b4d61a6c20f58b074a9e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Combat.WeaponFireController
-  fireMode: 2
-  shotsPerSecond: 6
-  shotsPerBurst: 3
-  timeBetweenBursts: 0.4
-  repeatBurstWhileHeld: 0
-  horizontalRecoil: 5
-  verticalRecoil: 14
-  randomizeHorizontal: 1
-  maxRecoilOffset: 150
-  recoveryTime: 0.5
-  unlimitedTestAmmo: 1
