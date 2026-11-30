@@ -42,6 +42,7 @@ namespace ExFillZone.Gameplay.Player
         public Vector3 MouseScreenPosition => Input.mousePosition;
 
         public bool FirePressed => !InventoryMenuController.IsOpen && Input.GetMouseButtonDown(0);
+        public bool FireHeld => !InventoryMenuController.IsOpen && Input.GetMouseButton(0);
         public bool AimHeld => !InventoryMenuController.IsOpen && Input.GetMouseButton(1);
         public bool SprintHeld => !InventoryMenuController.IsOpen && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
         public bool InteractPressed => !InventoryMenuController.IsOpen && Input.GetKeyDown(KeyCode.F);
