@@ -47,7 +47,6 @@ GameObject:
   - component: {fileID: 1772309650570981485}
   - component: {fileID: 1533978342947172618}
   - component: {fileID: 3231267056743406955}
-  - component: {fileID: 7000000000000031401}
   - component: {fileID: 7000000000000031402}
   - component: {fileID: 7000000000000031403}
   - component: {fileID: 7000000000000031404}
@@ -156,21 +155,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 6813606072787835959, guid: f4c2cced5394ffa47b645a6c79b4d3ab, type: 3}
---- !u!114 &7000000000000031401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1563064737939682310}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25c948eae677f1f48abc45c6accfb9d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.AI.Shared.Stimuli.GunshotEmitter
-  director: {fileID: 0}
-  hearingRadius: 22
-  investigationRadius: 8
 --- !u!114 &7000000000000031402
 MonoBehaviour:
   m_ObjectHideFlags: 0
