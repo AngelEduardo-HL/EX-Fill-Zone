@@ -23,4 +23,4 @@ MonoBehaviour:
   maxDurability: 100
   icon: {fileID: 21300000, guid: 4a95f81f0d0468a4487e738231ab3a9b, type: 3}
   worldPrefab: {fileID: 0}
-  equippedPrefab: {fileID: 0}
+  equippedPrefab: {fileID: 4874615505669547544, guid: 49956625daa4c6247a53c185da0860b1, type: 3}
