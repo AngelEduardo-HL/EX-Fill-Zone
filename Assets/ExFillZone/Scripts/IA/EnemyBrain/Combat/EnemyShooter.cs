@@ -67,7 +67,7 @@ namespace ExFillZone.AI.Enemy.Combat
             Vector3 direction = (targetPosition - muzzle.position).normalized;
 
             nextShotTime = Time.time + shootCooldown;
-            weapon.Fire(muzzle.position + direction * 0.05f, direction);
+            weapon.Fire(muzzle.position + direction * 0.05f, direction, transform);
         }
     }
 }

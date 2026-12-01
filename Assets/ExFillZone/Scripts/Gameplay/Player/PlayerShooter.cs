@@ -205,7 +205,7 @@ namespace ExFillZone.Gameplay.Player
 
             Vector3 direction = aimController.GetShotDirection(muzzle.position);
             Vector3 origin = muzzle.position + direction * 0.05f;
-            if (!weapon.Fire(origin, direction)) return false;
+            if (!weapon.Fire(origin, direction, transform)) return false;
 
             if (!useTestAmmo) ammo.UseAmmo();
             if (gunshotEmitter != null) gunshotEmitter.Emit(muzzle.position);
