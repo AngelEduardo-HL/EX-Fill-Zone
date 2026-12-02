@@ -113,7 +113,7 @@ namespace ExFillZone.Gameplay.Inventory
                     GroundTestCatalog catalog = testCatalog != null ? testCatalog : Resources.Load<GroundTestCatalog>("GroundTestCatalog");
                     if (catalog != null && catalog.Items != null)
                         foreach (ItemDefinition definition in catalog.Items)
-                            if (definition != null) ground.TryAutoPlace(new ItemInstance(definition));
+                            if (definition != null) ground.TryAutoPlace(new ItemInstance(definition, definition.Category == ItemCategory.Ammunition ? definition.MaxStack : 1));
                 }
                 groundView.Refresh();
             }
@@ -148,7 +148,7 @@ namespace ExFillZone.Gameplay.Inventory
             float angle = index * 2.399963f;
             float distance = Mathf.Sqrt((index + 0.5f) / Mathf.Max(1, count)) * Mathf.Max(0.25f, groundRadius * 0.65f);
             Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance;
-            WorldItem.Spawn(new ItemInstance(definition), groundController.FindSurface(player.position + offset));
+            WorldItem.Spawn(new ItemInstance(definition, definition.Category == ItemCategory.Ammunition ? definition.MaxStack : 1), groundController.FindSurface(player.position + offset));
         }
 
         private void Update()

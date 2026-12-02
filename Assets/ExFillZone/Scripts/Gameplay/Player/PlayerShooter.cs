@@ -85,6 +85,7 @@ namespace ExFillZone.Gameplay.Player
             equippedModels.Clear();
             inventory = character;
             inventoryManaged = true;
+            ammo.BindInventory(character);
             activeItem = null;
             cachedPrimary = null;
             cachedSecondary = null;
@@ -102,6 +103,12 @@ namespace ExFillZone.Gameplay.Player
                 }
 
                 SyncInventoryWeapon();
+                if (!InventoryMenuController.IsOpen && Input.GetKeyDown(KeyCode.R) && activeItem?.Definition?.UsesModularAmmo == true)
+                {
+                    if (fireController != null) fireController.CancelTrigger();
+                    MagazineTransactions.TryReload(inventory, activeItem);
+                    return;
+                }
             }
 
             if (!aimController.IsAiming || weapon == null || muzzle == null)
@@ -200,14 +207,17 @@ namespace ExFillZone.Gameplay.Player
         private bool TryShoot()
         {
             if (weapon == null || muzzle == null || !weapon.isActiveAndEnabled) return false;
-            bool useTestAmmo = fireController != null && fireController.isActiveAndEnabled && fireController.UnlimitedTestAmmo;
-            if (!useTestAmmo && !ammo.HasAmmo) return false;
+            bool modular = activeItem?.Definition?.UsesModularAmmo == true;
+            ItemDefinition round = modular ? activeItem.Magazine?.NextRound : null;
+            bool useTestAmmo = !modular && fireController != null && fireController.isActiveAndEnabled && fireController.UnlimitedTestAmmo;
+            if (modular ? round == null : !useTestAmmo && !ammo.HasAmmo) return false;
 
             Vector3 direction = aimController.GetShotDirection(muzzle.position);
             Vector3 origin = muzzle.position + direction * 0.05f;
-            if (!weapon.Fire(origin, direction, transform)) return false;
+            if (!weapon.Fire(origin, direction, transform, round != null ? (float?)round.AmmoDamage : null)) return false;
 
-            if (!useTestAmmo) ammo.UseAmmo();
+            if (modular) activeItem.Magazine.ConsumeRound();
+            else if (!useTestAmmo) ammo.UseAmmo();
             if (gunshotEmitter != null) gunshotEmitter.Emit(muzzle.position);
             if (impulseSource != null) impulseSource.GenerateImpulseWithForce(shakeForce);
             if (fireController != null && fireController.isActiveAndEnabled)

@@ -1,4 +1,5 @@
 using UnityEngine;
+using ExFillZone.Gameplay.Inventory;
 
 namespace ExFillZone.Gameplay.Player
 {
@@ -11,15 +12,17 @@ namespace ExFillZone.Gameplay.Player
         [SerializeField, Min(1)]
         private int maxAmmo = 30;
 
-        public int CurrentAmmo => currentAmmo;
-
-        public int MaxAmmo => maxAmmo;
-
-        public bool HasAmmo => currentAmmo > 0;
+        private CharacterInventory inventory;
+        private ItemInstance SelectedWeapon => inventory == null ? null : inventory.Equipment.GetItem(inventory.SelectedWeaponSlot == 1 ? EquipmentSlotType.PrimaryWeapon : EquipmentSlotType.SecondaryWeapon);
+        private bool Modular => SelectedWeapon?.Definition?.UsesModularAmmo == true;
+        public void BindInventory(CharacterInventory character) => inventory = character;
+        public int CurrentAmmo => Modular ? SelectedWeapon.Magazine?.RoundCount ?? 0 : inventory != null && SelectedWeapon == null ? 0 : currentAmmo;
+        public int MaxAmmo => Modular ? SelectedWeapon.Magazine?.Definition.MagazineCapacity ?? 0 : inventory != null && SelectedWeapon == null ? 0 : maxAmmo;
+        public bool HasAmmo => CurrentAmmo > 0;
 
         public bool UseAmmo()
         {
-            if (!HasAmmo)
+            if (Modular || !HasAmmo)
             {
                 return false;
             }
@@ -27,7 +30,7 @@ namespace ExFillZone.Gameplay.Player
             currentAmmo--;
 
             Debug.Log(
-                $"MuniciÛn: {currentAmmo}/{maxAmmo}"
+                $"Munici√≥n: {currentAmmo}/{maxAmmo}"
             );
 
             return true;
@@ -35,14 +38,14 @@ namespace ExFillZone.Gameplay.Player
 
         public int AddAmmo(int amount)
         {
-            if (amount <= 0) return 0;
+            if (Modular || amount <= 0) return 0;
 
             int previousAmmo = currentAmmo;
             currentAmmo = Mathf.Clamp(currentAmmo + amount, 0, maxAmmo);
 
             int addedAmmo = currentAmmo - previousAmmo;
 
-            if (addedAmmo > 0) Debug.Log($"MuniciÛn: {currentAmmo}/{maxAmmo}");
+            if (addedAmmo > 0) Debug.Log($"Munici√≥n: {currentAmmo}/{maxAmmo}");
 
             return addedAmmo;
         }

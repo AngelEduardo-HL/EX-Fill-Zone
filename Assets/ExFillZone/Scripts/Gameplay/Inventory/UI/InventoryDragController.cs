@@ -87,6 +87,28 @@ namespace ExFillZone.Gameplay.Inventory
                 DropHoveredItem();
         }
 
+        private InventoryItemUI GetHoveredMagazine()
+        {
+            if (EventSystem.current == null || movingItem?.Definition?.Category != ItemCategory.Ammunition || sourceGrid == null || !IsPlayerGrid(sourceGrid.Grid)) return null;
+            var pointer = new PointerEventData(EventSystem.current) { position = pointerPosition };
+            var results = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(pointer, results);
+            foreach (RaycastResult hit in results)
+            {
+                InventoryItemUI item = hit.gameObject.GetComponentInParent<InventoryItemUI>();
+                if (item?.Item == null || ReferenceEquals(item.Item, movingItem)) continue;
+                if (item.Item.Definition.Category != ItemCategory.Magazine || !IsPlayerGrid(item.SourceGrid?.Grid)) return null;
+                return item;
+            }
+            return null;
+        }
+
+        public void OnMagazineRightClicked(InventoryItemUI visual)
+        {
+            if (movingItem != null || visual?.Item == null || !IsPlayerGrid(visual.SourceGrid?.Grid)) return;
+            if (MagazineTransactions.TryUnload(visual.SourceGrid.Grid, visual.Item)) RefreshAll();
+        }
+
         // SHORTCUTS
 
         public void OnItemClicked(InventoryItemUI visual)
@@ -445,6 +467,13 @@ namespace ExFillZone.Gameplay.Inventory
             UpdatePointer(eventData);
 
             bool success = false;
+            InventoryItemUI targetMagazine = GetHoveredMagazine();
+            if (targetMagazine != null)
+            {
+                success = MagazineTransactions.TryLoad(sourceGrid.Grid, movingItem, targetMagazine.SourceGrid.Grid, targetMagazine.Item);
+                FinishDrag(success);
+                return;
+            }
 
             if (discardZone != null && discardZone.Contains(pointerPosition, pointerCamera))
             {
@@ -583,9 +612,15 @@ namespace ExFillZone.Gameplay.Inventory
             else
             {
                 EquipmentSlotUI targetSlot = GetHoveredSlot();
+                InventoryItemUI targetMagazine = GetHoveredMagazine();
                 bool valid;
 
-                if (targetSlot != null)
+                if (targetMagazine != null)
+                {
+                    previewRect.sizeDelta = sourceGrid.GetItemVisualSize(movingItem, rotated);
+                    valid = targetMagazine.Item.Definition.AcceptsAmmo(movingItem.Definition) && targetMagazine.Item.RoundCount < targetMagazine.Item.Definition.MagazineCapacity;
+                }
+                else if (targetSlot != null)
                 {
                     previewRect.sizeDelta = ((RectTransform)targetSlot.transform).rect.size;
                     valid = CanDropOnSlot(targetSlot);

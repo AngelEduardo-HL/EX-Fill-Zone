@@ -14,12 +14,12 @@ namespace ExFillZone.Gameplay.Combat
         [SerializeField, Min(0.001f)] private float hitRadius = 0.05f;
         [SerializeField] private LayerMask hitMask = ~0;
 
-        public bool Fire(Vector3 origin, Vector3 direction, Transform owner = null)
+        public bool Fire(Vector3 origin, Vector3 direction, Transform owner = null, float? damageOverride = null)
         {
             if (projectilePrefab == null || direction.sqrMagnitude <= 0.001f) return false;
 
             Projectile projectile = Instantiate(projectilePrefab, origin, Quaternion.LookRotation(direction));
-            projectile.Initialize(direction, damage, projectileSpeed, projectileLifetime, hitRadius, hitMask, owner);
+            projectile.Initialize(direction, damageOverride ?? damage, projectileSpeed, projectileLifetime, hitRadius, hitMask, owner);
 
             return true;
         }
