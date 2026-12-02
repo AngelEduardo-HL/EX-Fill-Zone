@@ -21,13 +21,20 @@ MonoBehaviour:
   value: 54000
   maxStack: 1
   maxDurability: 100
-  ammoFamily: Rifle
+  ammoFamily: '7.62x51'
   magazineCapacity: 0
   ammoDamage: 25
   ammoPenetration: 0
-  defaultMagazine: {fileID: 11400000, guid: d6a849772b7a4e9db82319c400000066, type: 2}
-  defaultAmmo: {fileID: 11400000, guid: d6a849772b7a4e9db82319c400000065, type: 2}
-  startingRounds: 30
+  defaultMagazine: {fileID: 11400000, guid: ef260d020000000000000000000000cd, type: 2}
+  defaultAmmo: {fileID: 11400000, guid: ef260d0200000000000000000000006e, type: 2}
+  startingRounds: 20
+  compatibleMagazines:
+  - {fileID: 11400000, guid: ef260d020000000000000000000000cd, type: 2}
+  ammoVariants:
+  - {fileID: 11400000, guid: ef260d0200000000000000000000006d, type: 2}
+  - {fileID: 11400000, guid: ef260d0200000000000000000000006e, type: 2}
+  - {fileID: 11400000, guid: ef260d0200000000000000000000006f, type: 2}
+  internalMagazine: 0
   icon: {fileID: 21300000, guid: 17f997040161df1439f4ce44614577bc, type: 3}
   worldPrefab: {fileID: 0}
   equippedPrefab: {fileID: 177044815243531722, guid: eff933c29fcbdfb458d75c75b278daf0, type: 3}
