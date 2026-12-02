@@ -21,6 +21,10 @@ MonoBehaviour:
   value: 25000
   maxStack: 1
   maxDurability: 100
+  ammoFamily: Shell
+  defaultMagazine: {fileID: 11400000, guid: d6a849772b7a4e9db82319c40000006c, type: 2}
+  defaultAmmo: {fileID: 11400000, guid: d6a849772b7a4e9db82319c40000006b, type: 2}
+  startingRounds: 3
   icon: {fileID: 21300000, guid: ea844204edd6c564c9859597753f0629, type: 3}
   worldPrefab: {fileID: 0}
   equippedPrefab: {fileID: 2551184897275323912, guid: fb0702894efae2c4f8b3fd34811b5975, type: 3}
