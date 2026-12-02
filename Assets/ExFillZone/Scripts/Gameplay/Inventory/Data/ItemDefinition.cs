@@ -26,12 +26,17 @@ namespace ExFillZone.Gameplay.Inventory
         [SerializeField] private ItemDefinition defaultMagazine;
         [SerializeField] private ItemDefinition defaultAmmo;
         [SerializeField, Min(0)] private int startingRounds;
+        [SerializeField] private ItemDefinition[] compatibleMagazines;
+        [SerializeField] private ItemDefinition[] ammoVariants;
+        [SerializeField] private bool internalMagazine;
 
         [Header("Visuals")]
         [SerializeField] private Sprite icon;
         [SerializeField] private GameObject worldPrefab;
         [SerializeField] private GameObject equippedPrefab;
 
+        public bool HasInternalMagazine => category == ItemCategory.Weapon && internalMagazine;
+        public ItemDefinition[] AmmoVariants => ammoVariants;
         public string AmmoFamily => ammoFamily;
         public int MagazineCapacity => category == ItemCategory.Magazine ? Mathf.Max(1, magazineCapacity) : 0;
         public float AmmoDamage => ammoDamage;
@@ -40,7 +45,14 @@ namespace ExFillZone.Gameplay.Inventory
         public ItemDefinition DefaultAmmo => defaultAmmo;
         public int StartingRounds => startingRounds;
         public bool UsesModularAmmo => category == ItemCategory.Weapon && !string.IsNullOrWhiteSpace(ammoFamily);
-        public bool AcceptsMagazine(ItemDefinition magazine) => UsesModularAmmo && magazine != null && magazine.Category == ItemCategory.Magazine && ammoFamily == magazine.AmmoFamily;
+        public bool AcceptsMagazine(ItemDefinition magazine)
+        {
+            if (!UsesModularAmmo || magazine == null || magazine.Category != ItemCategory.Magazine || ammoFamily != magazine.AmmoFamily) return false;
+            if (HasInternalMagazine) return magazine == defaultMagazine;
+            if (compatibleMagazines == null || compatibleMagazines.Length == 0) return true; // legacy definitions
+            foreach (ItemDefinition candidate in compatibleMagazines) if (candidate == magazine) return true;
+            return false;
+        }
         public bool AcceptsAmmo(ItemDefinition ammo) => category == ItemCategory.Magazine && ammo != null && ammo.Category == ItemCategory.Ammunition && !string.IsNullOrWhiteSpace(ammoFamily) && ammoFamily == ammo.AmmoFamily;
 
         public string ItemId => itemId;

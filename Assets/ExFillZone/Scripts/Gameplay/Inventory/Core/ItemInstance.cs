@@ -120,7 +120,7 @@ namespace ExFillZone.Gameplay.Inventory
 
         internal ItemInstance RemoveMagazine()
         {
-            if (magazine == null || !magazine.TryRelease(this)) return null;
+            if (definition.HasInternalMagazine || magazine == null || !magazine.TryRelease(this)) return null;
             ItemInstance old = magazine;
             magazine = null;
             return old;

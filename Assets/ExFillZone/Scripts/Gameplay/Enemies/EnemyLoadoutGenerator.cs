@@ -65,6 +65,8 @@ namespace ExFillZone.Gameplay.Enemies
             Equip(table.RollSecondaryWeapon(), EquipmentSlotType.SecondaryWeapon);
 
             // Reserve ammunition belongs to the generated inventory, never to the weapon model.
+            SeedLoadedAmmo(inventory.Equipment.GetItem(EquipmentSlotType.PrimaryWeapon), table);
+            SeedLoadedAmmo(inventory.Equipment.GetItem(EquipmentSlotType.SecondaryWeapon), table);
             SeedMagazines(inventory.Equipment.GetItem(EquipmentSlotType.PrimaryWeapon), table);
             SeedMagazines(inventory.Equipment.GetItem(EquipmentSlotType.SecondaryWeapon), table);
             SeedLooseAmmo(inventory.Equipment.GetItem(EquipmentSlotType.PrimaryWeapon), table);
@@ -95,16 +97,28 @@ namespace ExFillZone.Gameplay.Enemies
                    (inventory.BackpackInventory != null && inventory.BackpackInventory.TryAutoPlace(item));
         }
 
+        private static void SeedLoadedAmmo(ItemInstance weapon, EnemyLootTable table)
+        {
+            ItemInstance magazine = weapon?.Magazine;
+            ItemDefinition ammo = table.RollAmmo(weapon?.Definition);
+            if (magazine == null || !magazine.Definition.AcceptsAmmo(ammo)) return;
+            int count = magazine.RoundCount;
+            while (magazine.ConsumeRound()) { }
+            magazine.AddRounds(ammo, count);
+        }
+
         private void SeedMagazines(ItemInstance weapon, EnemyLootTable table)
         {
             ItemDefinition definition = weapon?.Definition;
             if (definition == null || !definition.AcceptsMagazine(definition.DefaultMagazine) ||
                 !definition.DefaultMagazine.AcceptsAmmo(definition.DefaultAmmo)) return;
 
+            if (definition.HasInternalMagazine) return;
             for (int i = 0; i < table.SpareMagazinesPerWeapon; i++)
             {
                 ItemInstance spare = new ItemInstance(definition.DefaultMagazine);
-                spare.AddRounds(definition.DefaultAmmo, spare.Definition.MagazineCapacity);
+                ItemDefinition ammo = table.RollAmmo(definition);
+                spare.AddRounds(spare.Definition.AcceptsAmmo(ammo) ? ammo : definition.DefaultAmmo, spare.Definition.MagazineCapacity);
                 if (!TryStore(spare)) break;
             }
         }
@@ -115,7 +129,8 @@ namespace ExFillZone.Gameplay.Enemies
             if (definition == null || !definition.AcceptsMagazine(definition.DefaultMagazine) ||
                 !definition.DefaultMagazine.AcceptsAmmo(definition.DefaultAmmo)) return;
 
-            ItemDefinition ammo = definition.DefaultAmmo;
+            ItemDefinition ammo = table.RollAmmo(definition);
+            if (!definition.DefaultMagazine.AcceptsAmmo(ammo)) ammo = definition.DefaultAmmo;
             int remaining = table.LooseAmmoPerWeapon;
             while (remaining > 0)
             {
