@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f36d978345ae6e9468e57fb768065c52, type: 3}
+  m_Name: mag_p90_50
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Inventory.ItemDefinition
+  itemId: mag_p90_50
+  displayName: 'FN P90 5.7x28 50-mag'
+  category: 3
+  description: 'Game inventory item; provisional balance.'
+  gridSize: {x: 2, y: 2}
+  weight: 0.5
+  value: 1200
+  maxStack: 1
+  maxDurability: 0
+  ammoFamily: '5.7x28'
+  magazineCapacity: 50
+  ammoDamage: 0
+  ammoPenetration: 0
+  defaultMagazine: {fileID: 0}
+  defaultAmmo: {fileID: 0}
+  startingRounds: 0
+  compatibleMagazines: []
+  ammoVariants: []
+  internalMagazine: 0
+  icon: {fileID: 0}
+  worldPrefab: {fileID: 0}
+  equippedPrefab: {fileID: 0}
