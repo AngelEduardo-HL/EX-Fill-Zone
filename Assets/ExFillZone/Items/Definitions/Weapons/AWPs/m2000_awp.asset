@@ -22,9 +22,12 @@ MonoBehaviour:
   maxStack: 1
   maxDurability: 100
   ammoFamily: Precision
+  magazineCapacity: 0
+  ammoDamage: 25
+  ammoPenetration: 0
   defaultMagazine: {fileID: 11400000, guid: d6a849772b7a4e9db82319c400000068, type: 2}
   defaultAmmo: {fileID: 11400000, guid: d6a849772b7a4e9db82319c400000067, type: 2}
-  startingRounds: 4
+  startingRounds: 5
   icon: {fileID: 21300000, guid: 70fd32c1cbac8314a902b59c6d17852b, type: 3}
   worldPrefab: {fileID: 0}
   equippedPrefab: {fileID: 4340529840170628066, guid: 368ccaaad417a4b40b77c8509a89e8d5, type: 3}

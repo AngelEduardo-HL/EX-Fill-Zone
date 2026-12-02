@@ -12303,7 +12303,7 @@ MonoBehaviour:
   bodyArmorDefinition: {fileID: 11400000, guid: 6cd93c8e27305171baad716c1187b9b6, type: 2}
   groundRadius: 4
   spawnTestCatalog: 1
-  testCatalog: {fileID: 0}
+  testCatalog: {fileID: 11400000, guid: 590aa1cf96e74d0bb63b6f3078a986a1, type: 2}
 --- !u!114 &845555805
 MonoBehaviour:
   m_ObjectHideFlags: 0

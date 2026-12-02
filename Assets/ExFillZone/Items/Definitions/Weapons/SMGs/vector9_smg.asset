@@ -22,9 +22,12 @@ MonoBehaviour:
   maxStack: 1
   maxDurability: 100
   ammoFamily: Compact
+  magazineCapacity: 0
+  ammoDamage: 25
+  ammoPenetration: 0
   defaultMagazine: {fileID: 11400000, guid: d6a849772b7a4e9db82319c40000006a, type: 2}
   defaultAmmo: {fileID: 11400000, guid: d6a849772b7a4e9db82319c400000069, type: 2}
-  startingRounds: 12
+  startingRounds: 30
   icon: {fileID: 21300000, guid: 8d1c64a334138fd4fb2e27881f089255, type: 3}
   worldPrefab: {fileID: 0}
   equippedPrefab: {fileID: 961737112951054865, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
