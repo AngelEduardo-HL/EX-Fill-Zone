@@ -66,7 +66,7 @@ namespace ExFillZone.AI.Enemy.Perception
 
             float distance = Mathf.Sqrt(sqrDistance);
 
-            if (!Physics.Raycast(eyes.position, direction.normalized, out RaycastHit hit, distance + 0.2f, visionMask, QueryTriggerInteraction.Ignore)) return;
+            if (!Physics.Raycast(eyes.position, direction.normalized, out RaycastHit hit, distance + 0.2f, visionMask.value & ~ExFillZone.Gameplay.Inventory.WorldItem.GroundLayerMask, QueryTriggerInteraction.Ignore)) return;
 
             Transform hitObject = hit.transform;
             CanSeePlayer = hitObject == player || hitObject.IsChildOf(player);

@@ -21,7 +21,7 @@ namespace ExFillZone.Gameplay.Combat
             damage = projectileDamage;
             speed = projectileSpeed;
             radius = hitRadius;
-            hitMask = mask;
+            hitMask = mask.value & ~ExFillZone.Gameplay.Inventory.WorldItem.GroundLayerMask;
             destroyTime = Time.time + lifetime;
 
             transform.rotation = Quaternion.LookRotation(direction);

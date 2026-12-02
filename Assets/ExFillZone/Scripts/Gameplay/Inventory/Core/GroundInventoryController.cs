@@ -116,14 +116,14 @@ namespace ExFillZone.Gameplay.Inventory
         public Vector3 FindSurface(Vector3 near)
         {
             Vector3 origin = near + Vector3.up * 0.5f;
-            RaycastHit[] hits = Physics.RaycastAll(origin, Vector3.down, 4f, ~0, QueryTriggerInteraction.Ignore);
+            RaycastHit[] hits = Physics.RaycastAll(origin, Vector3.down, 4f, ~WorldItem.GroundLayerMask, QueryTriggerInteraction.Ignore);
             float nearest = float.PositiveInfinity;
             Vector3 result = near - Vector3.up * 0.9f;
 
             foreach (RaycastHit hit in hits)
             {
                 Transform candidate = hit.collider.transform;
-                if (candidate == player || candidate.IsChildOf(player) || hit.collider.GetComponentInParent<WorldItem>() != null) continue;
+                if (candidate == player || candidate.IsChildOf(player) || hit.collider.GetComponentInParent<WorldItem>() != null || hit.collider.GetComponentInParent<ExFillZone.Gameplay.Combat.Damageable>() != null) continue;
                 if (hit.normal.y < 0.5f || hit.distance >= nearest) continue;
                 nearest = hit.distance;
                 result = hit.point;

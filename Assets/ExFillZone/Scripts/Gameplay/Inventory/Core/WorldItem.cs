@@ -9,7 +9,11 @@ namespace ExFillZone.Gameplay.Inventory
         [Header("Scene Item")]
         [SerializeField] private ItemDefinition definition;
         [SerializeField, Min(1)] private int quantity = 1;
-        [SerializeField, Min(0.1f)] private float iconSize = 0.55f;
+        [SerializeField, Min(0.1f)] private float dropHeight = 0.15f;
+
+        public const string GroundLayerName = "GroundItem";
+        public static int GroundLayerMask => LayerMask.GetMask(GroundLayerName);
+        private bool spawnedAtSurface;
 
         private static readonly HashSet<WorldItem> registered = new HashSet<WorldItem>();
         public static IEnumerable<WorldItem> Registered => registered;
@@ -28,7 +32,7 @@ namespace ExFillZone.Gameplay.Inventory
                 Item.TryClaim(this);
             }
 
-            if (Item != null) CreateVisual();
+            if (Item != null) CreatePhysicalModel();
         }
 
         private void OnEnable()
@@ -82,11 +86,13 @@ namespace ExFillZone.Gameplay.Inventory
             GameObject root = new GameObject("Ground_" + item.Definition.DisplayName);
             root.SetActive(false);
             root.transform.position = position;
+            root.transform.rotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
             WorldItem world = root.AddComponent<WorldItem>();
             world.Item = item;
             world.definition = item.Definition;
             world.quantity = item.Quantity;
             world.attachedGrid = grid;
+            world.spawnedAtSurface = true;
             if (grid == null && !item.TryClaim(world))
             {
                 Destroy(root);
@@ -97,32 +103,120 @@ namespace ExFillZone.Gameplay.Inventory
             return world;
         }
 
-        private void CreateVisual()
+        // Do not change actor layers: the AI and existing raycast masks rely on them.
+        public static void ExcludeFromActor(Transform actor)
         {
-            // Scene-authored objects can supply their own model.
-            if (GetComponentInChildren<Renderer>(true) != null) return;
+            int mask = GroundLayerMask;
+            if (actor == null || mask == 0) return;
+            foreach (Collider collider in actor.GetComponentsInChildren<Collider>(true))
+            {
+                collider.includeLayers = collider.includeLayers.value & ~mask;
+                collider.excludeLayers = collider.excludeLayers.value | mask;
+                collider.layerOverridePriority = Mathf.Max(collider.layerOverridePriority, 10);
+            }
+        }
 
-            if (definition.Icon != null)
+        private void CreatePhysicalModel()
+        {
+            int layer = LayerMask.NameToLayer(GroundLayerName);
+            if (layer < 0)
             {
-                GameObject visual = new GameObject("GroundIcon");
-                visual.transform.SetParent(transform, false);
-                visual.transform.localPosition = Vector3.up * 0.04f;
-                visual.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-                SpriteRenderer sprite = visual.AddComponent<SpriteRenderer>();
-                sprite.sprite = definition.Icon;
-                Vector3 size = sprite.sprite.bounds.size;
-                visual.transform.localScale = Vector3.one * (iconSize / Mathf.Max(0.01f, Mathf.Max(size.x, size.y)));
+                Debug.LogError("[WorldItem] Missing GroundItem physics layer.", this);
+                return;
             }
-            else
+
+            // WorldPrefab is the explicit ground model. Weapons can reuse their equipped mesh.
+            // Clone visual components only, never combat scripts, emitters, or nested rigidbodies.
+            if (GetComponentInChildren<MeshRenderer>(true) == null)
             {
+                GameObject prefab = definition.WorldPrefab != null ? definition.WorldPrefab : definition.EquippedPrefab;
+                if (prefab != null) CopyVisualTree(prefab.transform, transform, true);
+            }
+
+            MeshRenderer[] renderers = GetComponentsInChildren<MeshRenderer>(true);
+            if (renderers.Length == 0)
+            {
+                // A temporary physical mesh for definitions without an assigned 3D asset.
                 GameObject marker = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                marker.name = "PlaceholderModel";
                 marker.transform.SetParent(transform, false);
-                marker.transform.localPosition = Vector3.up * 0.12f;
-                marker.transform.localScale = Vector3.one * 0.24f;
-                Collider collider = marker.GetComponent<Collider>();
-                collider.enabled = false;
-                Destroy(collider);
+                Vector2Int size = definition.GridSize;
+                marker.transform.localScale = new Vector3(Mathf.Clamp(size.x * 0.12f, 0.12f, 0.65f), 0.12f, Mathf.Clamp(size.y * 0.12f, 0.12f, 0.65f));
+                renderers = GetComponentsInChildren<MeshRenderer>(true);
             }
+
+            // Ground geometry gets one lightweight collider, sized from its actual mesh bounds.
+            foreach (Collider collider in GetComponentsInChildren<Collider>(true)) collider.enabled = false;
+            foreach (Transform child in GetComponentsInChildren<Transform>(true)) child.gameObject.layer = layer;
+
+            Bounds bounds = CalculateLocalBounds(renderers);
+            BoxCollider box = gameObject.AddComponent<BoxCollider>();
+            box.center = bounds.center;
+            box.size = new Vector3(Mathf.Max(0.06f, bounds.size.x), Mathf.Max(0.06f, bounds.size.y), Mathf.Max(0.06f, bounds.size.z));
+
+            if (spawnedAtSurface)
+                transform.position += Vector3.up * (Mathf.Max(0f, box.size.y * 0.5f - box.center.y) + dropHeight);
+
+            Rigidbody body = GetComponent<Rigidbody>();
+            if (body == null) body = gameObject.AddComponent<Rigidbody>();
+            body.mass = Mathf.Clamp(Item.TotalWeight, 0.1f, 15f);
+            body.useGravity = true;
+            body.isKinematic = false;
+            body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+            body.interpolation = RigidbodyInterpolation.Interpolate;
+            body.linearDamping = 0.5f;
+            body.angularDamping = 1f;
+        }
+
+        private static void CopyVisualTree(Transform source, Transform parent, bool root = false)
+        {
+            if (!source.gameObject.activeSelf) return;
+
+            GameObject visual = new GameObject(root ? "GroundModel" : source.name);
+            Transform target = visual.transform;
+            target.SetParent(parent, false);
+            target.localPosition = root ? Vector3.zero : source.localPosition;
+            target.localRotation = source.localRotation;
+            target.localScale = source.localScale;
+
+            MeshFilter filter = source.GetComponent<MeshFilter>();
+            MeshRenderer renderer = source.GetComponent<MeshRenderer>();
+            if (filter != null && filter.sharedMesh != null && renderer != null && renderer.enabled)
+            {
+                visual.AddComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
+                MeshRenderer copy = visual.AddComponent<MeshRenderer>();
+                copy.sharedMaterials = renderer.sharedMaterials;
+                copy.shadowCastingMode = renderer.shadowCastingMode;
+                copy.receiveShadows = renderer.receiveShadows;
+            }
+
+            foreach (Transform child in source) CopyVisualTree(child, target);
+        }
+
+        private Bounds CalculateLocalBounds(MeshRenderer[] renderers)
+        {
+            Bounds result = new Bounds(Vector3.zero, Vector3.one * 0.1f);
+            bool initialized = false;
+
+            foreach (MeshRenderer renderer in renderers)
+            {
+                if (!renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
+                Bounds meshBounds = renderer.localBounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    Vector3 point = meshBounds.center + Vector3.Scale(meshBounds.extents,
+                        new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f));
+                    point = transform.InverseTransformPoint(renderer.transform.TransformPoint(point));
+                    if (!initialized)
+                    {
+                        result = new Bounds(point, Vector3.zero);
+                        initialized = true;
+                    }
+                    else result.Encapsulate(point);
+                }
+            }
+
+            return result;
         }
     }
 }
