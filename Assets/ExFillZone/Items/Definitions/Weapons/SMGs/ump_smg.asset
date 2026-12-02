@@ -21,13 +21,20 @@ MonoBehaviour:
   value: 10000
   maxStack: 1
   maxDurability: 100
-  ammoFamily: Compact
+  ammoFamily: '.45 ACP'
   magazineCapacity: 0
   ammoDamage: 25
   ammoPenetration: 0
-  defaultMagazine: {fileID: 11400000, guid: d6a849772b7a4e9db82319c40000006a, type: 2}
-  defaultAmmo: {fileID: 11400000, guid: d6a849772b7a4e9db82319c400000069, type: 2}
+  defaultMagazine: {fileID: 11400000, guid: ef260d020000000000000000000000d8, type: 2}
+  defaultAmmo: {fileID: 11400000, guid: ef260d02000000000000000000000083, type: 2}
   startingRounds: 30
+  compatibleMagazines:
+  - {fileID: 11400000, guid: ef260d020000000000000000000000d8, type: 2}
+  ammoVariants:
+  - {fileID: 11400000, guid: ef260d02000000000000000000000082, type: 2}
+  - {fileID: 11400000, guid: ef260d02000000000000000000000083, type: 2}
+  - {fileID: 11400000, guid: ef260d02000000000000000000000084, type: 2}
+  internalMagazine: 0
   icon: {fileID: 21300000, guid: 26de230677ecdf5498ad6c313de2915f, type: 3}
   worldPrefab: {fileID: 0}
   equippedPrefab: {fileID: 4865883041505776261, guid: fb2b5097b620fa7449a90f13e6b2f7a8, type: 3}
