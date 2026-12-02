@@ -433,6 +433,7 @@ MonoBehaviour:
   itemIcon: {fileID: 9406005}
   itemName: {fileID: 2023001697}
   durabilityText: {fileID: 42816012}
+  ammoText: {fileID: 0}
 --- !u!1001 &25277332
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1115,6 +1116,7 @@ MonoBehaviour:
   itemIcon: {fileID: 1137619852}
   itemName: {fileID: 180881986}
   durabilityText: {fileID: 1379547345}
+  ammoText: {fileID: 0}
 --- !u!114 &77322769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2103,6 +2105,7 @@ MonoBehaviour:
   itemIcon: {fileID: 1627558927}
   itemName: {fileID: 917528813}
   durabilityText: {fileID: 0}
+  ammoText: {fileID: 0}
 --- !u!1 &145149259
 GameObject:
   m_ObjectHideFlags: 0
@@ -4148,6 +4151,7 @@ MonoBehaviour:
   itemIcon: {fileID: 879049894}
   itemName: {fileID: 1961698012}
   durabilityText: {fileID: 0}
+  ammoText: {fileID: 0}
 --- !u!1 &306487762
 GameObject:
   m_ObjectHideFlags: 0
@@ -4205,6 +4209,7 @@ MonoBehaviour:
   itemIcon: {fileID: 1557967875}
   itemName: {fileID: 2024796793}
   durabilityText: {fileID: 1313557209}
+  ammoText: {fileID: 0}
 --- !u!114 &306487765
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7497,6 +7502,7 @@ MonoBehaviour:
   itemIcon: {fileID: 1089114292}
   itemName: {fileID: 750389159}
   durabilityText: {fileID: 369087913}
+  ammoText: {fileID: 0}
 --- !u!114 &481186551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7866,6 +7872,7 @@ MonoBehaviour:
   itemIcon: {fileID: 1022036507}
   itemName: {fileID: 1957599829}
   durabilityText: {fileID: 1616243181}
+  ammoText: {fileID: 0}
 --- !u!114 &493451170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9182,6 +9189,7 @@ MonoBehaviour:
   itemIcon: {fileID: 1320988281}
   itemName: {fileID: 157181885}
   durabilityText: {fileID: 527905874}
+  ammoText: {fileID: 0}
 --- !u!1 &623704345
 GameObject:
   m_ObjectHideFlags: 0
@@ -11365,6 +11373,7 @@ MonoBehaviour:
   itemIcon: {fileID: 469103323}
   itemName: {fileID: 1308012921}
   durabilityText: {fileID: 0}
+  ammoText: {fileID: 0}
 --- !u!225 &772158921
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -16494,6 +16503,7 @@ MonoBehaviour:
   itemIcon: {fileID: 1112963188}
   itemName: {fileID: 1955719026}
   durabilityText: {fileID: 553748880}
+  ammoText: {fileID: 0}
 --- !u!1 &1089114290
 GameObject:
   m_ObjectHideFlags: 0
@@ -22464,6 +22474,7 @@ MonoBehaviour:
   itemIcon: {fileID: 321862015}
   itemName: {fileID: 323010540}
   durabilityText: {fileID: 1504846984}
+  ammoText: {fileID: 0}
 --- !u!1 &1468226788
 GameObject:
   m_ObjectHideFlags: 0
@@ -26141,6 +26152,7 @@ MonoBehaviour:
   itemIcon: {fileID: 1468226790}
   itemName: {fileID: 1211430947}
   durabilityText: {fileID: 0}
+  ammoText: {fileID: 0}
 --- !u!225 &1694654357
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -33835,8 +33847,10 @@ MonoBehaviour:
   secondaryWeaponPanel: {fileID: 528416521}
   primaryWeaponIcon: {fileID: 800508776}
   primaryWeaponName: {fileID: 1876865390}
+  primaryWeaponAmmo: {fileID: 0}
   secondaryWeaponIcon: {fileID: 1063900870}
   secondaryWeaponName: {fileID: 1388164241}
+  secondaryWeaponAmmo: {fileID: 0}
   backOffset: {x: 35, y: 35}
   backScale: 0.94
   backAlpha: 0.5
