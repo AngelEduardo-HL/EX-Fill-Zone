@@ -109,6 +109,17 @@ namespace ExFillZone.Gameplay.Inventory
             if (MagazineTransactions.TryUnload(visual.SourceGrid.Grid, visual.Item)) RefreshAll();
         }
 
+        public void OnWeaponRightClicked(EquipmentSlotUI slot)
+        {
+            if (movingItem != null || slot?.Item == null || !ReferenceEquals(GetEquipmentOwner(slot), character?.Equipment)) return;
+            if (MagazineTransactions.TryEject(character, slot.Item)) RefreshAll();
+        }
+
+        public void RefreshInventory()
+        {
+            if (!IsDragging && character != null) RefreshAll();
+        }
+
         // SHORTCUTS
 
         public void OnItemClicked(InventoryItemUI visual)

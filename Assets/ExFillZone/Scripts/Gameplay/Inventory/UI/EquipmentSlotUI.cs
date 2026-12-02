@@ -41,7 +41,9 @@ namespace ExFillZone.Gameplay.Inventory
             {
                 bool hasDurability = hasItem && item.Definition.MaxDurability > 0f;
 
-                durabilityText.text = hasDurability
+                durabilityText.text = hasItem && item.Definition.UsesModularAmmo
+                    ? (item.Magazine == null ? "NO MAG" : $"{item.Magazine.RoundCount}/{item.Magazine.Definition.MagazineCapacity}")
+                    : hasDurability
                     ? $"{Mathf.RoundToInt(item.Durability / item.Definition.MaxDurability * 100f)}%"
                     : "";
             }
@@ -55,6 +57,11 @@ namespace ExFillZone.Gameplay.Inventory
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (eventData.button == PointerEventData.InputButton.Right)
+            {
+                dragController?.OnWeaponRightClicked(this);
+                return;
+            }
             if (eventData.button != PointerEventData.InputButton.Left) return;
             dragController?.OnEquipmentClicked(this);
         }

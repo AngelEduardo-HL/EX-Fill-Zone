@@ -38,6 +38,22 @@ namespace ExFillZone.Gameplay.Inventory
             return true;
         }
 
+        public static bool TryEject(CharacterInventory character, ItemInstance weapon)
+        {
+            if (character == null || weapon?.Magazine == null ||
+                (!ReferenceEquals(character.Equipment.GetItem(EquipmentSlotType.PrimaryWeapon), weapon) &&
+                 !ReferenceEquals(character.Equipment.GetItem(EquipmentSlotType.SecondaryWeapon), weapon))) return false;
+
+            ItemInstance magazine = weapon.RemoveMagazine();
+            if (magazine == null) return false;
+            InventoryGrid[] grids = { character.RigInventory, character.Pockets, character.BackpackInventory };
+            foreach (InventoryGrid grid in grids)
+                if (grid != null && grid.TryAutoPlace(magazine)) return true;
+
+            weapon.TryInsertMagazine(magazine);
+            return false;
+        }
+
         public static bool TryReload(CharacterInventory character, ItemInstance weapon)
         {
             if (character == null || weapon?.Definition?.UsesModularAmmo != true ||

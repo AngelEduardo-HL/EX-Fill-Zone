@@ -6,6 +6,7 @@ Four fictional compatibility families share test definitions by weapon gameplay 
 - Ground catalog adds four ammunition stacks and four empty magazines. Collect them into player grids.
 - Drag a compatible ammo stack onto a magazine in player inventory to fill it.
 - Right-click a magazine in a player grid to unload into an existing stack or a free cell in the same grid.
+- Right-click an equipped player weapon to eject its magazine into a free inventory cell. If there is no space, it stays in the weapon.
 - Press R with inventory closed to exchange the selected weapon magazine for a compatible, fuller one in rig, pockets or backpack. The old magazine occupies the spare's original position.
 - HUD shows the active magazine count and capacity. Configured weapons do not bypass ammo even if UnlimitedTestAmmo is enabled.
 - Existing non-inventory weapons retain legacy ammo behavior. Enemy firing and legacy ammo pickups have not been migrated.
