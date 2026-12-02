@@ -24,7 +24,7 @@ MonoBehaviour:
   ammoFamily: Compact
   magazineCapacity: 0
   ammoDamage: 18
-  ammoPenetration: 0
+  ammoPenetration: 0.2
   defaultMagazine: {fileID: 0}
   defaultAmmo: {fileID: 0}
   startingRounds: 0

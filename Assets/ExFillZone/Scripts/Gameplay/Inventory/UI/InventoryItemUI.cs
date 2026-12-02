@@ -36,7 +36,9 @@ namespace ExFillZone.Gameplay.Inventory
                 itemName.text = item.Definition.DisplayName;
 
             if (quantityText != null)
-                quantityText.text = item.Definition.Category == ItemCategory.Magazine ? $"{item.RoundCount}/{item.Definition.MagazineCapacity}" : item.Definition.Category == ItemCategory.Ammunition || item.Quantity > 1 ? item.Quantity.ToString() : "";
+                quantityText.text = item.Definition.Category == ItemCategory.Magazine ? $"{item.RoundCount}/{item.Definition.MagazineCapacity}" :
+                    item.Definition is ArmorDefinition && item.Definition.MaxDurability > 0f ? $"{Mathf.RoundToInt(Mathf.Clamp01(item.Durability / item.Definition.MaxDurability) * 100f)}%" :
+                    item.Definition.Category == ItemCategory.Ammunition || item.Quantity > 1 ? item.Quantity.ToString() : "";
         }
 
         public void SetIconRotation(bool rotated)

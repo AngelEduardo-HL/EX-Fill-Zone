@@ -63,18 +63,22 @@ namespace ExFillZone.Gameplay.Inventory
                 if (ammoText == null) ammoText = FindAmmoText(transform);
                 RefreshAmmoText(ammoText != null ? ammoText : durabilityText, item);
             }
-            else if (durabilityText != null)
-            {
-                bool hasDurability = hasItem && item.Definition.MaxDurability > 0f;
-                durabilityText.text = hasDurability
-                    ? $"{Mathf.RoundToInt(item.Durability / item.Definition.MaxDurability * 100f)}%"
-                    : "";
-            }
+            else RefreshDurabilityText();
         }
 
         private void LateUpdate()
         {
             if (IsWeaponSlot) RefreshAmmoText(ammoText != null ? ammoText : durabilityText, Item);
+            else RefreshDurabilityText();
+        }
+
+        private void RefreshDurabilityText()
+        {
+            if (durabilityText == null) return;
+            string value = Item?.Definition != null && Item.Definition.MaxDurability > 0f
+                ? $"{Mathf.RoundToInt(Mathf.Clamp01(Item.Durability / Item.Definition.MaxDurability) * 100f)}%"
+                : "";
+            if (durabilityText.text != value) durabilityText.text = value;
         }
 
         public bool ContainsScreenPoint(Vector2 position, Camera camera)

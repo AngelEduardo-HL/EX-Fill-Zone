@@ -24,7 +24,7 @@ MonoBehaviour:
   ammoFamily: Shell
   magazineCapacity: 0
   ammoDamage: 32
-  ammoPenetration: 0
+  ammoPenetration: 0.2
   defaultMagazine: {fileID: 0}
   defaultAmmo: {fileID: 0}
   startingRounds: 0
