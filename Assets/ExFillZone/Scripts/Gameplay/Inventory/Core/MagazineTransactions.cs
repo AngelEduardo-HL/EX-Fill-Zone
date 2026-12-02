@@ -54,15 +54,15 @@ namespace ExFillZone.Gameplay.Inventory
             return false;
         }
 
-        public static bool TryReload(CharacterInventory character, ItemInstance weapon)
+        private static bool TryFindReload(CharacterInventory character, ItemInstance weapon, out InventoryGrid source, out InventoryPlacement chosen)
         {
+            source = null;
+            chosen = null;
             if (character == null || weapon?.Definition?.UsesModularAmmo != true ||
                 (!ReferenceEquals(character.Equipment.GetItem(EquipmentSlotType.PrimaryWeapon), weapon) &&
                  !ReferenceEquals(character.Equipment.GetItem(EquipmentSlotType.SecondaryWeapon), weapon))) return false;
             ItemInstance old = weapon.Magazine;
             int best = old?.RoundCount ?? 0;
-            InventoryGrid source = null;
-            InventoryPlacement chosen = null;
             InventoryGrid[] grids = { character.RigInventory, character.Pockets, character.BackpackInventory };
             foreach (InventoryGrid grid in grids)
             {
@@ -77,7 +77,18 @@ namespace ExFillZone.Gameplay.Inventory
                     source = grid;
                 }
             }
-            if (chosen == null) return false;
+            return chosen != null;
+        }
+
+        public static bool CanReload(CharacterInventory character, ItemInstance weapon)
+        {
+            return TryFindReload(character, weapon, out _, out _);
+        }
+
+        public static bool TryReload(CharacterInventory character, ItemInstance weapon)
+        {
+            if (!TryFindReload(character, weapon, out InventoryGrid source, out InventoryPlacement chosen)) return false;
+            ItemInstance old = weapon.Magazine;
             ItemInstance incoming = chosen.Item;
             if (!source.TryRemove(incoming)) return false;
             if (old != null && weapon.RemoveMagazine() == null)

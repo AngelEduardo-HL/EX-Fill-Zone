@@ -58,6 +58,13 @@ namespace ExFillZone.Gameplay.Loot
         [SerializeField] private WeightedItemPool primaryWeapons = new WeightedItemPool();
         [SerializeField] private WeightedItemPool secondaryWeapons = new WeightedItemPool();
 
+        [Header("Ammunition Reserves (per equipped weapon)")]
+        [SerializeField, Min(0)] private int spareMagazinesPerWeapon = 1;
+        [SerializeField, Min(0)] private int looseAmmoPerWeapon = 10;
+
+        public int SpareMagazinesPerWeapon => Mathf.Max(0, spareMagazinesPerWeapon);
+        public int LooseAmmoPerWeapon => Mathf.Max(0, looseAmmoPerWeapon);
+
         [Header("Additional Loot")]
         [SerializeField, Min(0)] private int minExtraItems = 0;
         [SerializeField, Min(0)] private int maxExtraItems = 2;

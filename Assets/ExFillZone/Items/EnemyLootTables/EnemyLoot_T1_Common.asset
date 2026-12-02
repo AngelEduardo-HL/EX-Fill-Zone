@@ -44,6 +44,8 @@ MonoBehaviour:
     entries:
     - item: {fileID: 11400000, guid: fd5b0a5f99c1a824f896e02f06cbdb4d, type: 2}
       weight: 100
+  spareMagazinesPerWeapon: 1
+  looseAmmoPerWeapon: 10
   minExtraItems: 2
   maxExtraItems: 4
   extraItems:
