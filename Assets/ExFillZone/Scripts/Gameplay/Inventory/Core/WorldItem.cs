@@ -42,6 +42,8 @@ namespace ExFillZone.Gameplay.Inventory
             if (!consumed && attachedGrid != null) Detach(attachedGrid);
         }
 
+        public bool IsAttachedTo(InventoryGrid grid) => ReferenceEquals(attachedGrid, grid);
+
         public bool Attach(InventoryGrid grid)
         {
             if (consumed || Item == null || grid == null || attachedGrid != null || !Item.TryRelease(this)) return false;
@@ -75,7 +77,7 @@ namespace ExFillZone.Gameplay.Inventory
         public static WorldItem Spawn(ItemInstance item, Vector3 position, InventoryGrid grid = null)
         {
             if (item?.Definition == null) return null;
-            if (grid != null && !item.IsOwnedBy(grid) || grid == null && item.HasOwner) return null;
+            if ((grid != null && !item.IsOwnedBy(grid)) || (grid == null && item.HasOwner)) return null;
 
             GameObject root = new GameObject("Ground_" + item.Definition.DisplayName);
             root.SetActive(false);

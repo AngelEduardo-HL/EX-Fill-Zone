@@ -25,7 +25,7 @@ namespace ExFillZone.Gameplay.Inventory
             drag = dragController;
             grid = groundGrid;
             radius = Mathf.Max(0.5f, pickupRadius);
-            drag.BindGround(this);
+            if (drag != null) drag.BindGround(this);
         }
 
         private void Update()
@@ -56,7 +56,7 @@ namespace ExFillZone.Gameplay.Inventory
                 // Transfer to equipment, a bag or loot grid succeeded: remove the physical object.
                 if (!grid.Contains(pair.Key))
                 {
-                    pair.Value.Consume();
+                    if (pair.Value.IsAttachedTo(grid)) pair.Value.Consume();
                     removed.Add(pair.Key);
                     changed = true;
                 }
@@ -97,12 +97,12 @@ namespace ExFillZone.Gameplay.Inventory
                 }
             }
 
-            if (refreshView && changed && view != null && view.isActiveAndEnabled) view.Refresh();
+            if (refreshView && changed && view != null) view.Refresh();
         }
 
         private bool IsNearby(WorldItem world)
         {
-            return world != null && (world.transform.position - player.position).sqrMagnitude <= radius * radius;
+            return world != null && world.isActiveAndEnabled && (world.transform.position - player.position).sqrMagnitude <= radius * radius;
         }
 
         private Vector3 FindDropPosition()

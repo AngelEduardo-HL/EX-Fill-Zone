@@ -20,6 +20,12 @@ namespace ExFillZone.Gameplay.Inventory
         [SerializeField] private ArmorDefinition helmetDefinition;
         [SerializeField] private ArmorDefinition bodyArmorDefinition;
 
+        [Header("Physical Ground")]
+        [SerializeField, Min(0.5f)] private float groundRadius = 4f;
+        [SerializeField] private bool spawnTestCatalog = true;
+        [SerializeField] private GroundTestCatalog testCatalog;
+
+        private GroundInventoryController groundController;
         private CharacterInventory character;
         private InventoryGrid ground;
         private ItemInstance rigItem;
@@ -47,10 +53,7 @@ namespace ExFillZone.Gameplay.Inventory
             bool handsReady = character.Pockets.TryAutoPlace(new ItemInstance(rifleDefinition)) &&
                               character.Pockets.TryAutoPlace(new ItemInstance(medkitDefinition));
 
-            bool groundReady = ground.TryAutoPlace(new ItemInstance(rifleDefinition));
-
-            for (int i = 0; i < 4; i++)
-                groundReady &= ground.TryAutoPlace(new ItemInstance(medkitDefinition));
+            bool groundReady = true;
 
             // Contenedores y equipo de prueba.
             rigItem = new ItemInstance(rigDefinition);
@@ -91,13 +94,61 @@ namespace ExFillZone.Gameplay.Inventory
             groundView.ShowGrid(ground);
 
             GameObject player = GameObject.FindGameObjectWithTag("Player");
-            if (player != null && player.TryGetComponent(out PlayerShooter shooter)) shooter.BindInventory(character);
+            if (player != null)
+            {
+                groundController = GetComponent<GroundInventoryController>();
+                if (groundController == null) groundController = gameObject.AddComponent<GroundInventoryController>();
+                groundController.Bind(player.transform, groundView, dragController, ground, groundRadius);
+
+                if (spawnTestCatalog) SpawnTestItems(player.transform);
+                groundController.Sync(true);
+
+                if (player.TryGetComponent(out PlayerShooter shooter)) shooter.BindInventory(character);
+            }
+            else
+            {
+                Debug.LogWarning("[VisualTest] No Player found. Using local test grid.", this);
+                if (spawnTestCatalog)
+                {
+                    GroundTestCatalog catalog = testCatalog != null ? testCatalog : Resources.Load<GroundTestCatalog>("GroundTestCatalog");
+                    if (catalog != null && catalog.Items != null)
+                        foreach (ItemDefinition definition in catalog.Items)
+                            if (definition != null) ground.TryAutoPlace(new ItemInstance(definition));
+                }
+                groundView.Refresh();
+            }
 
             Debug.Log($"[VisualTest] Rig: {rigEquipped}, Backpack: {backpackEquipped}", this);
             Debug.Log($"[VisualTest] Helmet: {helmetEquipped}, BodyArmor: {armorEquipped}", this);
             Debug.Log($"[VisualTest] Primary: {primaryEquipped}, Secondary: {secondaryEquipped}", this);
             Debug.Log($"[VisualTest] Weight: {character.TotalWeight:0.0} KG", this);
             Debug.Log("[VisualTest] F7: Rig | F8: Backpack | F9: Helmet | F10: BodyArmor", this);
+        }
+
+        private void SpawnTestItems(Transform player)
+        {
+            GroundTestCatalog catalog = testCatalog != null ? testCatalog : Resources.Load<GroundTestCatalog>("GroundTestCatalog");
+            if (catalog == null || catalog.Items == null)
+            {
+                Debug.LogWarning("[VisualTest] No GroundTestCatalog assigned.", this);
+                return;
+            }
+
+            int index = 0;
+            foreach (ItemDefinition definition in catalog.Items)
+            {
+                if (definition == null) continue;
+                SpawnAt(player, definition, index++, catalog.Items.Length + 4);
+            }
+            for (int i = 0; i < 4; i++) SpawnAt(player, medkitDefinition, index++, catalog.Items.Length + 4);
+        }
+
+        private void SpawnAt(Transform player, ItemDefinition definition, int index, int count)
+        {
+            float angle = index * 2.399963f;
+            float distance = Mathf.Sqrt((index + 0.5f) / Mathf.Max(1, count)) * Mathf.Max(0.25f, groundRadius * 0.65f);
+            Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance;
+            WorldItem.Spawn(new ItemInstance(definition), groundController.FindSurface(player.position + offset));
         }
 
         private void Update()
@@ -131,6 +182,7 @@ namespace ExFillZone.Gameplay.Inventory
                 return;
             }
 
+            groundController?.Sync();
             playerPanels.Refresh();
             equipmentPanel.Refresh();
             groundView.Refresh();
