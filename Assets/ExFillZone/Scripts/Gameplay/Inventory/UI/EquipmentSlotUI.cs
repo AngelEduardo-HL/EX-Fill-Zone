@@ -11,16 +11,37 @@ namespace ExFillZone.Gameplay.Inventory
         [SerializeField] private Image itemIcon;
         [SerializeField] private TMP_Text itemName;
         [SerializeField] private TMP_Text durabilityText;
+        [SerializeField] private TMP_Text ammoText;
 
         private InventoryDragController dragController;
 
         public ItemInstance Item { get; private set; }
         public EquipmentSlotType SlotType { get; private set; }
 
+        private bool IsWeaponSlot => SlotType == EquipmentSlotType.PrimaryWeapon || SlotType == EquipmentSlotType.SecondaryWeapon;
+
+        internal static TMP_Text FindAmmoText(Transform panel)
+        {
+            if (panel == null) return null;
+            Transform label = panel.Find("Ammo_TXT");
+            return label != null ? label.GetComponent<TMP_Text>() : null;
+        }
+
+        internal static void RefreshAmmoText(TMP_Text label, ItemInstance item)
+        {
+            if (label == null) return;
+            ItemInstance magazine = item?.Magazine;
+            string value = item?.Definition?.UsesModularAmmo == true
+                ? (magazine == null ? "0/0" : $"{magazine.RoundCount}/{magazine.Definition.MagazineCapacity}")
+                : "";
+            if (label.text != value) label.text = value;
+        }
+
         public void ConfigureDrag(InventoryDragController controller, EquipmentSlotType slot)
         {
             dragController = controller;
             SlotType = slot;
+            if (IsWeaponSlot && ammoText == null) ammoText = FindAmmoText(transform);
         }
 
         public void ShowItem(ItemInstance item)
@@ -37,16 +58,23 @@ namespace ExFillZone.Gameplay.Inventory
             if (itemName != null)
                 itemName.text = hasItem ? item.Definition.DisplayName : "";
 
-            if (durabilityText != null)
+            if (IsWeaponSlot)
+            {
+                if (ammoText == null) ammoText = FindAmmoText(transform);
+                RefreshAmmoText(ammoText != null ? ammoText : durabilityText, item);
+            }
+            else if (durabilityText != null)
             {
                 bool hasDurability = hasItem && item.Definition.MaxDurability > 0f;
-
-                durabilityText.text = hasItem && item.Definition.UsesModularAmmo
-                    ? (item.Magazine == null ? "NO MAG" : $"{item.Magazine.RoundCount}/{item.Magazine.Definition.MagazineCapacity}")
-                    : hasDurability
+                durabilityText.text = hasDurability
                     ? $"{Mathf.RoundToInt(item.Durability / item.Definition.MaxDurability * 100f)}%"
                     : "";
             }
+        }
+
+        private void LateUpdate()
+        {
+            if (IsWeaponSlot) RefreshAmmoText(ammoText != null ? ammoText : durabilityText, Item);
         }
 
         public bool ContainsScreenPoint(Vector2 position, Camera camera)

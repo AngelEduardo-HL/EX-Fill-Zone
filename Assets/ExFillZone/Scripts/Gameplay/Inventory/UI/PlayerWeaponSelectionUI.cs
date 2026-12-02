@@ -16,10 +16,12 @@ namespace ExFillZone.Gameplay.Inventory
         [Header("Primary Weapon UI")]
         [SerializeField] private Image primaryWeaponIcon;
         [SerializeField] private TMP_Text primaryWeaponName;
+        [SerializeField] private TMP_Text primaryWeaponAmmo;
 
         [Header("Secondary Weapon UI")]
         [SerializeField] private Image secondaryWeaponIcon;
         [SerializeField] private TMP_Text secondaryWeaponName;
+        [SerializeField] private TMP_Text secondaryWeaponAmmo;
 
         [Header("Position")]
         [SerializeField] private Vector2 backOffset = new Vector2(35f, 35f);
@@ -50,6 +52,9 @@ namespace ExFillZone.Gameplay.Inventory
                 return;
             }
 
+            if (primaryWeaponAmmo == null) primaryWeaponAmmo = EquipmentSlotUI.FindAmmoText(primaryWeaponPanel);
+            if (secondaryWeaponAmmo == null) secondaryWeaponAmmo = EquipmentSlotUI.FindAmmoText(secondaryWeaponPanel);
+
             frontPosition = primaryWeaponPanel.anchoredPosition;
             primaryOriginalScale = primaryWeaponPanel.localScale;
             secondaryOriginalScale = secondaryWeaponPanel.localScale;
@@ -73,6 +78,7 @@ namespace ExFillZone.Gameplay.Inventory
 
             SetWeaponVisual(inventory.Equipment.GetItem(EquipmentSlotType.PrimaryWeapon), primaryWeaponIcon, primaryWeaponName);
             SetWeaponVisual(inventory.Equipment.GetItem(EquipmentSlotType.SecondaryWeapon), secondaryWeaponIcon, secondaryWeaponName);
+            RefreshAmmoCounters();
         }
 
         private void SetWeaponVisual(ItemInstance item, Image icon, TMP_Text weaponName)
@@ -94,6 +100,17 @@ namespace ExFillZone.Gameplay.Inventory
         {
             if (inventory != null && selectedSlot != inventory.SelectedWeaponSlot)
                 SelectWeapon(inventory.SelectedWeaponSlot);
+        }
+
+        private void LateUpdate()
+        {
+            if (inventory != null) RefreshAmmoCounters();
+        }
+
+        private void RefreshAmmoCounters()
+        {
+            EquipmentSlotUI.RefreshAmmoText(primaryWeaponAmmo, inventory.Equipment.GetItem(EquipmentSlotType.PrimaryWeapon));
+            EquipmentSlotUI.RefreshAmmoText(secondaryWeaponAmmo, inventory.Equipment.GetItem(EquipmentSlotType.SecondaryWeapon));
         }
 
         public void SelectWeapon(int slot)
