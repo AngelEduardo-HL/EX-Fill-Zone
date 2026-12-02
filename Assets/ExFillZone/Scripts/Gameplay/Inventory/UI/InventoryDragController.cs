@@ -60,6 +60,9 @@ namespace ExFillZone.Gameplay.Inventory
 
         public bool IsDragging => movingItem != null;
 
+        private GroundInventoryController groundController;
+        public void BindGround(GroundInventoryController controller) => groundController = controller;
+
         public void Bind(CharacterInventory inventory)
         {
             character = inventory;
@@ -653,6 +656,7 @@ namespace ExFillZone.Gameplay.Inventory
 
         private void RefreshAll()
         {
+            groundController?.Sync();
             playerPanels?.Refresh();
             groundView?.Refresh();
             equipmentPanel?.Refresh();
