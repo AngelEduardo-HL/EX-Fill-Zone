@@ -103,6 +103,7 @@ namespace ExFillZone.Gameplay.Inventory
                 if (spawnTestCatalog) SpawnTestItems(player.transform);
                 groundController.Sync(true);
 
+                if (player.TryGetComponent(out PlayerHealth health)) health.BindInventory(character);
                 if (player.TryGetComponent(out PlayerShooter shooter)) shooter.BindInventory(character);
             }
             else

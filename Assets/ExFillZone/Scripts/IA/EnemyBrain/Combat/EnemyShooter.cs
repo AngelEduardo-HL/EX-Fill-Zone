@@ -213,7 +213,7 @@ namespace ExFillZone.AI.Enemy.Combat
 
             nextShotTime = Time.time + shootCooldown;
             float? damage = round != null ? (float?)(round.AmmoDamage * enemyAmmoDamageMultiplier) : null;
-            if (!weapon.Fire(muzzle.position + direction * 0.05f, direction, transform, damage)) return;
+            if (!weapon.Fire(muzzle.position + direction * 0.05f, direction, transform, damage, round?.AmmoPenetration ?? 0f)) return;
             if (modular) activeItem.Magazine.ConsumeRound();
         }
     }

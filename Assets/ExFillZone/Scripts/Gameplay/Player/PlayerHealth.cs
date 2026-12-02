@@ -1,4 +1,5 @@
 using ExFillZone.Gameplay.Combat;
+using ExFillZone.Gameplay.Inventory;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
@@ -15,6 +16,7 @@ namespace ExFillZone.Gameplay.Player
         [SerializeField]
         private string defeatScene = "Defeat";
 
+        private CharacterInventory inventory;
         private float currentHealth;
         private bool isDead;
 
@@ -29,6 +31,7 @@ namespace ExFillZone.Gameplay.Player
         private void Awake()
         {
             currentHealth = maxHealth;
+            inventory = GetComponent<CharacterInventory>();
         }
 
         public event Action<float, float> HealthChanged;
@@ -37,6 +40,18 @@ namespace ExFillZone.Gameplay.Player
             maxHealth > 0f
                 ? currentHealth / maxHealth
                 : 0f;
+
+        public void BindInventory(CharacterInventory character)
+        {
+            if (character != null) inventory = character;
+        }
+
+        public override void TakeProjectileDamage(float damage, float protectionBypass)
+        {
+            if (isDead || damage <= 0f) return;
+            float resolved = inventory != null ? inventory.Equipment.ResolveProjectileDamage(damage, protectionBypass) : damage;
+            TakeDamage(resolved);
+        }
 
         public override void TakeDamage(float damage)
         {

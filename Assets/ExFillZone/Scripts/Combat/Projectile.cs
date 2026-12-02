@@ -6,6 +6,7 @@ namespace ExFillZone.Gameplay.Combat
     {
         private Vector3 direction;
         private float damage;
+        private float protectionBypass;
         private float speed;
         private float radius;
         private float destroyTime;
@@ -14,11 +15,12 @@ namespace ExFillZone.Gameplay.Combat
         private Transform owner;
         private readonly RaycastHit[] hitBuffer = new RaycastHit[8];
 
-        public void Initialize(Vector3 shootDirection, float projectileDamage, float projectileSpeed, float lifetime, float hitRadius, LayerMask mask, Transform projectileOwner = null)
+        public void Initialize(Vector3 shootDirection, float projectileDamage, float projectileSpeed, float lifetime, float hitRadius, LayerMask mask, Transform projectileOwner = null, float projectileProtectionBypass = 0f)
         {
             owner = projectileOwner;
             direction = shootDirection.normalized;
             damage = projectileDamage;
+            protectionBypass = Mathf.Clamp01(projectileProtectionBypass);
             speed = projectileSpeed;
             radius = hitRadius;
             hitMask = mask.value & ~ExFillZone.Gameplay.Inventory.WorldItem.GroundLayerMask;
@@ -80,7 +82,7 @@ namespace ExFillZone.Gameplay.Combat
             transform.position = hit.point;
 
             Damageable damageable = hit.collider.GetComponentInParent<Damageable>();
-            if (damageable != null) damageable.TakeDamage(damage);
+            if (damageable != null) damageable.TakeProjectileDamage(damage, protectionBypass);
 
             Destroy(gameObject);
         }
