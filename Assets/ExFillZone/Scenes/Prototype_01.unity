@@ -12301,6 +12301,9 @@ MonoBehaviour:
   backpackDefinition: {fileID: 11400000, guid: bbe9a25ef81f5f7d9c192c64b11dfbb9, type: 2}
   helmetDefinition: {fileID: 11400000, guid: d3cb1ed6a7575a1c823b5510822d20e2, type: 2}
   bodyArmorDefinition: {fileID: 11400000, guid: 6cd93c8e27305171baad716c1187b9b6, type: 2}
+  groundRadius: 4
+  spawnTestCatalog: 1
+  testCatalog: {fileID: 0}
 --- !u!114 &845555805
 MonoBehaviour:
   m_ObjectHideFlags: 0
