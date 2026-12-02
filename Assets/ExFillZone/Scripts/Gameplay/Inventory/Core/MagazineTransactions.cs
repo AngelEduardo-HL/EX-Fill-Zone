@@ -134,6 +134,49 @@ namespace ExFillZone.Gameplay.Inventory
             return weapon?.Definition?.HasInternalMagazine == true ? FindInternalAmmo(character, weapon, out _, out _) : TryFindReload(character, weapon, out _, out _);
         }
 
+        private static InventoryPlacement FindPlayerPlacement(CharacterInventory character, InventoryGrid grid, ItemInstance item)
+        {
+            if (character == null || grid == null || item == null || !item.IsOwnedBy(grid)) return null;
+            bool playerGrid = false;
+            foreach (InventoryGrid candidate in PlayerGrids(character)) if (ReferenceEquals(candidate, grid)) playerGrid = true;
+            if (!playerGrid) return null;
+            foreach (InventoryPlacement placement in grid.Placements)
+                if (ReferenceEquals(placement.Item, item)) return placement;
+            return null;
+        }
+
+        public static bool CanInstallMagazine(CharacterInventory character, ItemInstance weapon, InventoryGrid source, ItemInstance incoming)
+        {
+            if (!IsEquipped(character, weapon) || weapon.Definition.HasInternalMagazine || incoming?.Definition == null ||
+                !weapon.Definition.AcceptsMagazine(incoming.Definition)) return false;
+            InventoryPlacement placement = FindPlayerPlacement(character, source, incoming);
+            return placement != null && CanStoreOld(character, source, placement, weapon.Magazine);
+        }
+
+        public static bool TryInstallMagazine(CharacterInventory character, ItemInstance weapon, InventoryGrid source, ItemInstance incoming)
+        {
+            if (!CanInstallMagazine(character, weapon, source, incoming)) return false;
+            return SwapMagazine(character, weapon, source, FindPlayerPlacement(character, source, incoming));
+        }
+
+        public static bool CanLoadInternal(CharacterInventory character, ItemInstance weapon, InventoryGrid source, ItemInstance ammo)
+        {
+            return IsEquipped(character, weapon) && weapon.Definition.HasInternalMagazine && weapon.Magazine != null &&
+                FindPlayerPlacement(character, source, ammo) != null && ammo.Quantity > 0 &&
+                weapon.Magazine.Definition.AcceptsAmmo(ammo.Definition) &&
+                weapon.Magazine.RoundCount < weapon.Magazine.Definition.MagazineCapacity;
+        }
+
+        public static bool TryLoadInternal(CharacterInventory character, ItemInstance weapon, InventoryGrid source, ItemInstance ammo)
+        {
+            if (!CanLoadInternal(character, weapon, source, ammo)) return false;
+            int count = Mathf.Min(ammo.Quantity, weapon.Magazine.Definition.MagazineCapacity - weapon.Magazine.RoundCount);
+            if (count == ammo.Quantity && !source.TryRemove(ammo)) return false;
+            int added = weapon.Magazine.AddRounds(ammo.Definition, count);
+            ammo.RemoveQuantity(added);
+            return added > 0;
+        }
+
         public static bool TryReload(CharacterInventory character, ItemInstance weapon)
         {
             if (weapon?.Definition?.HasInternalMagazine == true)
@@ -146,6 +189,12 @@ namespace ExFillZone.Gameplay.Inventory
                 return true;
             }
             if (!TryFindReload(character, weapon, out InventoryGrid source, out InventoryPlacement chosen)) return false;
+            return SwapMagazine(character, weapon, source, chosen);
+        }
+
+        private static bool SwapMagazine(CharacterInventory character, ItemInstance weapon, InventoryGrid source, InventoryPlacement chosen)
+        {
+            if (chosen == null) return false;
             ItemInstance old = weapon.Magazine;
             ItemInstance incoming = chosen.Item;
             if (!source.TryRemove(incoming)) return false;

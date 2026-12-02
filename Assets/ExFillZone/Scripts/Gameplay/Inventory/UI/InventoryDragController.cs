@@ -505,7 +505,12 @@ namespace ExFillZone.Gameplay.Inventory
 
                         if (sourceGrid != null)
                         {
-                            success = destination.TryEquipOrSwap(sourceGrid.Grid, movingItem, targetSlot.SlotType);
+                            if (ReferenceEquals(destination, character?.Equipment) && movingItem.Definition.Category == ItemCategory.Magazine)
+                                success = MagazineTransactions.TryInstallMagazine(character, targetSlot.Item, sourceGrid.Grid, movingItem);
+                            else if (ReferenceEquals(destination, character?.Equipment) && movingItem.Definition.Category == ItemCategory.Ammunition)
+                                success = MagazineTransactions.TryLoadInternal(character, targetSlot.Item, sourceGrid.Grid, movingItem);
+                            else
+                                success = destination.TryEquipOrSwap(sourceGrid.Grid, movingItem, targetSlot.SlotType);
                         }
                         else
                         {
@@ -559,7 +564,13 @@ namespace ExFillZone.Gameplay.Inventory
             if (destination == null) return false;
 
             if (sourceGrid != null)
+            {
+                if (ReferenceEquals(destination, character?.Equipment) && movingItem.Definition.Category == ItemCategory.Magazine)
+                    return MagazineTransactions.CanInstallMagazine(character, slot.Item, sourceGrid.Grid, movingItem);
+                if (ReferenceEquals(destination, character?.Equipment) && movingItem.Definition.Category == ItemCategory.Ammunition)
+                    return MagazineTransactions.CanLoadInternal(character, slot.Item, sourceGrid.Grid, movingItem);
                 return destination.CanEquipOrSwap(sourceGrid.Grid, movingItem, slot.SlotType);
+            }
 
             EquipmentLoadout source = GetEquipmentOwner(sourceSlot);
             if (source == null) return false;
