@@ -137,11 +137,11 @@ namespace ExFillZone.AI.Enemy.Combat
 
             shooter.FaceTarget(target);
 
-            bool armed = HasEquippedWeapon();
+            bool armed = shooter.HasCombatWeapon();
             if (armed && shooter.IsInRange(target))
             {
                 shooter.TryShoot(target);
-                shooting = true;
+                shooting = !shooter.IsReloading;
             }
 
             if (Time.time < nextDecisionTime) return true;
@@ -149,8 +149,17 @@ namespace ExFillZone.AI.Enemy.Combat
 
             if (!armed)
             {
-                SetTactic("Unarmed approach", archetype);
-                navigator.SetDestination(target.position);
+                SetTactic("No usable ammo: retreat", archetype);
+                if (!TryRetreat(target.position, toward, distance, Mathf.Max(distance + 2f, settings.preferredDistance)))
+                    navigator.Stop();
+                return true;
+            }
+
+            if (shooter.IsReloading)
+            {
+                SetTactic("Reloading", archetype);
+                if (distance < settings.retreatDistance && TryRetreat(target.position, toward, distance, settings.preferredDistance)) return true;
+                navigator.Stop();
                 return true;
             }
 
@@ -369,14 +378,6 @@ namespace ExFillZone.AI.Enemy.Combat
             nextManeuverTime = 0f;
             maneuverUntil = 0f;
             SetTactic("Inactive", GetArchetype());
-        }
-
-        private bool HasEquippedWeapon()
-        {
-            CharacterInventory inventory = loadoutGenerator != null ? loadoutGenerator.Inventory : null;
-            return inventory != null &&
-                   (inventory.Equipment.GetItem(EquipmentSlotType.PrimaryWeapon) != null ||
-                    inventory.Equipment.GetItem(EquipmentSlotType.SecondaryWeapon) != null);
         }
 
         private EnemyArchetype GetArchetype()
