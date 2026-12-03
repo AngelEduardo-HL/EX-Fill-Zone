@@ -86,6 +86,7 @@ namespace ExFillZone.Gameplay.GameFlow
         {
             if (extracting) return;
 
+            PlaytestLeaderboard.Capture();
             extracting = true;
             playerInside = false;
 
