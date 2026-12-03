@@ -31,6 +31,6 @@ MonoBehaviour:
   compatibleMagazines: []
   ammoVariants: []
   internalMagazine: 0
-  icon: {fileID: 0}
-  worldPrefab: {fileID: 0}
+  icon: {fileID: 21300000, guid: 84a5ab4e447296340a358d16c99f0ff4, type: 3}
+  worldPrefab: {fileID: 3194532541039143853, guid: 38d013fdd19e0d04982dd5c18c432583, type: 3}
   equippedPrefab: {fileID: 0}
