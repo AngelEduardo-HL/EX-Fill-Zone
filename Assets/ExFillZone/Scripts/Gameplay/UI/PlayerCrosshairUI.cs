@@ -82,7 +82,7 @@ namespace ExFillZone.Gameplay.UI
 
         private void Update()
         {
-            if (InventoryMenuController.IsOpen) return;
+            if (InventoryMenuController.IsOpen || playerAim.MedicalWheelOpen) return;
 
             bool aiming =
                 playerAim.IsAiming;
@@ -99,7 +99,7 @@ namespace ExFillZone.Gameplay.UI
 
         private void LateUpdate()
         {
-            if (!InventoryMenuController.IsOpen) UpdateCrosshairPosition();
+            if (!InventoryMenuController.IsOpen && !playerAim.MedicalWheelOpen) UpdateCrosshairPosition();
         }
 
         private void FindPlayer()

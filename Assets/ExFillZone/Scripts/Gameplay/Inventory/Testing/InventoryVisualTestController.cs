@@ -149,7 +149,9 @@ namespace ExFillZone.Gameplay.Inventory
             float angle = index * 2.399963f;
             float distance = Mathf.Sqrt((index + 0.5f) / Mathf.Max(1, count)) * Mathf.Max(0.25f, groundRadius * 0.65f);
             Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance;
-            WorldItem.Spawn(new ItemInstance(definition, definition.Category == ItemCategory.Ammunition ? definition.MaxStack : 1), groundController.FindSurface(player.position + offset));
+            int quantity = definition.Category == ItemCategory.Ammunition ? definition.MaxStack :
+                definition.MedicalEffectType == MedicalEffect.Bandage ? Mathf.Min(3, definition.MaxStack) : 1;
+            WorldItem.Spawn(new ItemInstance(definition, quantity), groundController.FindSurface(player.position + offset));
         }
 
         private void Update()

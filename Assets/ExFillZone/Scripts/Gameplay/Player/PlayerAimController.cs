@@ -33,6 +33,7 @@ namespace ExFillZone.Gameplay.Player
         private float recoveryElapsed;
         private float recoveryDuration = 0.5f;
 
+        public bool MedicalWheelOpen => shooter != null && shooter.MedicalWheelOpen;
         public Vector2 RecoilOffset => recoilOffset;
         public Vector2 EffectiveScreenPosition
         {

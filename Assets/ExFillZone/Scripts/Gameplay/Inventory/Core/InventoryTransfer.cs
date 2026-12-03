@@ -5,6 +5,24 @@ namespace ExFillZone.Gameplay.Inventory
 {
     public static class InventoryTransfer
     {
+        public static bool CanMergeMedical(InventoryGrid source, ItemInstance item, InventoryGrid destination, ItemInstance target)
+        {
+            return source != null && destination != null && item?.Definition != null && target?.Definition != null &&
+                !ReferenceEquals(item, target) && item.Definition == target.Definition &&
+                item.Definition.IsMedical && item.Quantity > 0 && target.Quantity < target.Definition.MaxStack &&
+                source.Contains(item) && destination.Contains(target) && item.IsOwnedBy(source) && target.IsOwnedBy(destination);
+        }
+
+        public static bool TryMergeMedical(InventoryGrid source, ItemInstance item, InventoryGrid destination, ItemInstance target)
+        {
+            if (!CanMergeMedical(source, item, destination, target)) return false;
+            int amount = Mathf.Min(item.Quantity, target.Definition.MaxStack - target.Quantity);
+            if (amount == item.Quantity && !source.TryRemove(item)) return false;
+            int moved = target.AddQuantity(amount);
+            item.RemoveQuantity(moved);
+            return moved > 0;
+        }
+
         public static bool TryTransfer(InventoryGrid source, InventoryGrid destination, ItemInstance item, Vector2Int position, bool rotated = false)
         {
             if (source == null || destination == null || item == null || ReferenceEquals(source, destination)) return false;

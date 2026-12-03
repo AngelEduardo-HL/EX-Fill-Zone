@@ -39,6 +39,7 @@ namespace ExFillZone.Gameplay.Player
         private PlayerMedicalController medical;
         private bool suppressFireUntilRelease;
         public bool MedicalBusy => medical != null && medical.BlocksCombat;
+        public bool MedicalWheelOpen => medical != null && medical.IsWheelOpen;
 
         private void Awake()
         {

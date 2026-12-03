@@ -26,6 +26,7 @@ namespace ExFillZone.Gameplay.Player
         private int hover = -1;
         private float elapsed;
         private Texture2D ring;
+        public bool IsWheelOpen => wheelOpen;
         public bool IsEquipped => selected != null;
         public bool BlocksCombat => wheelOpen || IsEquipped;
 

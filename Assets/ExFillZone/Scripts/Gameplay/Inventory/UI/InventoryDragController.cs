@@ -87,6 +87,22 @@ namespace ExFillZone.Gameplay.Inventory
                 DropHoveredItem();
         }
 
+        private InventoryItemUI GetHoveredMedicalStack()
+        {
+            if (EventSystem.current == null || movingItem?.Definition?.IsMedical != true || movingItem.Definition.MaxStack <= 1 || sourceGrid == null) return null;
+            var pointer = new PointerEventData(EventSystem.current) { position = pointerPosition };
+            var results = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(pointer, results);
+            foreach (RaycastResult hit in results)
+            {
+                InventoryItemUI visual = hit.gameObject.GetComponentInParent<InventoryItemUI>();
+                if (visual?.Item == null || ReferenceEquals(visual.Item, movingItem)) continue;
+                if (!IsPlayerGrid(visual.SourceGrid?.Grid) || visual.Item.Definition != movingItem.Definition) return null;
+                return visual;
+            }
+            return null;
+        }
+
         private InventoryItemUI GetHoveredMagazine()
         {
             if (EventSystem.current == null || movingItem?.Definition?.Category != ItemCategory.Ammunition || sourceGrid == null || !IsPlayerGrid(sourceGrid.Grid)) return null;
@@ -478,6 +494,13 @@ namespace ExFillZone.Gameplay.Inventory
             UpdatePointer(eventData);
 
             bool success = false;
+            InventoryItemUI targetMedical = GetHoveredMedicalStack();
+            if (targetMedical != null)
+            {
+                success = InventoryTransfer.TryMergeMedical(sourceGrid.Grid, movingItem, targetMedical.SourceGrid.Grid, targetMedical.Item);
+                FinishDrag(success);
+                return;
+            }
             InventoryItemUI targetMagazine = GetHoveredMagazine();
             if (targetMagazine != null)
             {
@@ -635,9 +658,15 @@ namespace ExFillZone.Gameplay.Inventory
             {
                 EquipmentSlotUI targetSlot = GetHoveredSlot();
                 InventoryItemUI targetMagazine = GetHoveredMagazine();
+                InventoryItemUI targetMedical = GetHoveredMedicalStack();
                 bool valid;
 
-                if (targetMagazine != null)
+                if (targetMedical != null)
+                {
+                    previewRect.sizeDelta = sourceGrid.GetItemVisualSize(movingItem, rotated);
+                    valid = InventoryTransfer.CanMergeMedical(sourceGrid.Grid, movingItem, targetMedical.SourceGrid.Grid, targetMedical.Item);
+                }
+                else if (targetMagazine != null)
                 {
                     previewRect.sizeDelta = sourceGrid.GetItemVisualSize(movingItem, rotated);
                     valid = targetMagazine.Item.Definition.AcceptsAmmo(movingItem.Definition) && targetMagazine.Item.RoundCount < targetMagazine.Item.Definition.MagazineCapacity;
