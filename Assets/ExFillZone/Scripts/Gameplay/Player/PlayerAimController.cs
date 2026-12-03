@@ -26,6 +26,7 @@ namespace ExFillZone.Gameplay.Player
 
         private PlayerInputReader inputReader;
         private PlayerMotor playerMotor;
+        private PlayerShooter shooter;
 
         private Vector2 recoilOffset;
         private Vector2 recoveryStart;
@@ -81,10 +82,11 @@ namespace ExFillZone.Gameplay.Player
 
         public bool IsAiming =>
             inputReader != null &&
-            inputReader.AimHeld;
+            inputReader.AimHeld && (shooter == null || !shooter.MedicalBusy);
 
         private void Awake()
         {
+            shooter = GetComponent<PlayerShooter>();
             inputReader =
                 GetComponent<PlayerInputReader>();
 

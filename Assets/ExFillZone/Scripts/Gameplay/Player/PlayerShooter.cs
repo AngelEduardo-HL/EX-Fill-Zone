@@ -36,6 +36,9 @@ namespace ExFillZone.Gameplay.Player
         private readonly List<ItemInstance> removedItems = new List<ItemInstance>(2);
         private bool inventoryManaged;
         private GameObject activeModel;
+        private PlayerMedicalController medical;
+        private bool suppressFireUntilRelease;
+        public bool MedicalBusy => medical != null && medical.BlocksCombat;
 
         private void Awake()
         {
@@ -86,6 +89,9 @@ namespace ExFillZone.Gameplay.Player
             inventory = character;
             inventoryManaged = true;
             ammo.BindInventory(character);
+            medical = GetComponent<PlayerMedicalController>();
+            if (medical == null) medical = gameObject.AddComponent<PlayerMedicalController>();
+            medical.Bind(character, GetComponent<PlayerHealth>(), weaponSocket);
             activeItem = null;
             cachedPrimary = null;
             cachedSecondary = null;
@@ -103,6 +109,23 @@ namespace ExFillZone.Gameplay.Player
                 }
 
                 SyncInventoryWeapon();
+                if (medical != null)
+                {
+                    bool blocks = medical.Tick();
+                    if (activeModel != null && activeModel.activeSelf == medical.IsEquipped) activeModel.SetActive(!medical.IsEquipped);
+                    if (blocks)
+                    {
+                        suppressFireUntilRelease = true;
+                        if (fireController != null) fireController.CancelTrigger();
+                        return;
+                    }
+                }
+                if (suppressFireUntilRelease)
+                {
+                    if (!Input.GetMouseButton(0)) suppressFireUntilRelease = false;
+                    if (fireController != null) fireController.CancelTrigger();
+                    return;
+                }
                 if (!InventoryMenuController.IsOpen && Input.GetKeyDown(KeyCode.R) && activeItem?.Definition?.UsesModularAmmo == true)
                 {
                     if (fireController != null) fireController.CancelTrigger();
@@ -228,6 +251,8 @@ namespace ExFillZone.Gameplay.Player
 
         private void OnDisable()
         {
+            medical?.Cancel();
+            if (activeModel != null) activeModel.SetActive(true);
             if (fireController != null) fireController.CancelTrigger();
         }
     }

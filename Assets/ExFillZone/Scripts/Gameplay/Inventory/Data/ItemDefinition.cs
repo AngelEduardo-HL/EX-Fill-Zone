@@ -2,6 +2,8 @@ using UnityEngine;
 
 namespace ExFillZone.Gameplay.Inventory
 {
+    public enum MedicalEffect { None, Regeneration, Instant, Bandage }
+
     [CreateAssetMenu(fileName = "Item_New", menuName = "ExFillZone/Inventory/Item Definition")]
     public class ItemDefinition : ScriptableObject
     {
@@ -29,6 +31,20 @@ namespace ExFillZone.Gameplay.Inventory
         [SerializeField] private ItemDefinition[] compatibleMagazines;
         [SerializeField] private ItemDefinition[] ammoVariants;
         [SerializeField] private bool internalMagazine;
+
+        [Header("Medical gameplay")]
+        [SerializeField] private MedicalEffect medicalEffect;
+        [SerializeField, Min(0.1f)] private float medicalUseSeconds = 3f;
+        [SerializeField, Min(0f)] private float medicalHealMin;
+        [SerializeField, Min(0f)] private float medicalHealMax;
+        [SerializeField, Min(0f)] private float medicalRegenSeconds;
+
+        public bool IsMedical => category == ItemCategory.Consumable && medicalEffect != MedicalEffect.None;
+        public MedicalEffect MedicalEffectType => medicalEffect;
+        public float MedicalUseSeconds => Mathf.Max(0.1f, medicalUseSeconds);
+        public float MedicalHealMin => Mathf.Max(0f, medicalHealMin);
+        public float MedicalHealMax => Mathf.Max(MedicalHealMin, medicalHealMax);
+        public float MedicalRegenSeconds => Mathf.Max(0f, medicalRegenSeconds);
 
         [Header("Visuals")]
         [SerializeField] private Sprite icon;

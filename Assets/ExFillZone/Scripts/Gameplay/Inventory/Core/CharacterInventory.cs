@@ -24,6 +24,15 @@ namespace ExFillZone.Gameplay.Inventory
         public InventoryGrid Pockets => pockets;
         public EquipmentLoadout Equipment => equipment;
 
+        public int MedicalQuickSlots
+        {
+            get
+            {
+                if (equipment?.GetItem(EquipmentSlotType.TacticalRig)?.Definition is not ContainerDefinition rig || !rig.SupportsQuickAccess) return 0;
+                return rig.Tier switch { EquipmentTier.T1 => 1, EquipmentTier.T2 => 3, EquipmentTier.T3 => 4, _ => 0 };
+            }
+        }
+
         public InventoryGrid RigInventory => equipment.RigInventory;
         public InventoryGrid BackpackInventory => equipment.BackpackInventory;
 

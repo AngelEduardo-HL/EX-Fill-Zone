@@ -3,6 +3,7 @@ using ExFillZone.Gameplay.Inventory;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
+using System.Collections.Generic;
 
 namespace ExFillZone.Gameplay.Player
 {
@@ -19,6 +20,46 @@ namespace ExFillZone.Gameplay.Player
         private CharacterInventory inventory;
         private float currentHealth;
         private bool isDead;
+        private sealed class Regeneration
+        {
+            public float Remaining;
+            public float Seconds;
+        }
+        private readonly List<Regeneration> regeneration = new List<Regeneration>();
+        public bool IsDead => isDead;
+        public bool IsFull => currentHealth >= maxHealth - 0.001f;
+        public bool IsRegenerating => regeneration.Count > 0;
+
+        public void Heal(float amount)
+        {
+            if (isDead || amount <= 0f) return;
+            float next = Mathf.Min(maxHealth, currentHealth + amount);
+            if (next == currentHealth) return;
+            currentHealth = next;
+            HealthChanged?.Invoke(currentHealth, maxHealth);
+        }
+
+        public void ApplyMedicalHealing(float amount, float seconds)
+        {
+            if (isDead || amount <= 0f) return;
+            if (seconds <= 0f) { Heal(amount); return; }
+            regeneration.Add(new Regeneration { Remaining = amount, Seconds = seconds });
+        }
+
+        private void Update()
+        {
+            if (isDead) return;
+            for (int i = regeneration.Count - 1; i >= 0; i--)
+            {
+                Regeneration effect = regeneration[i];
+                float step = Mathf.Min(Time.deltaTime, effect.Seconds);
+                float amount = effect.Seconds > 0f ? effect.Remaining * step / effect.Seconds : effect.Remaining;
+                effect.Remaining -= amount;
+                effect.Seconds -= step;
+                Heal(amount);
+                if (effect.Seconds <= 0.0001f) regeneration.RemoveAt(i);
+            }
+        }
 
         public float CurrentHealth =>
             currentHealth;

@@ -168,7 +168,7 @@ namespace ExFillZone.Gameplay.Inventory
             body.angularDamping = 1f;
         }
 
-        private static void CopyVisualTree(Transform source, Transform parent, bool root = false)
+        internal static void CopyVisualTree(Transform source, Transform parent, bool root = false)
         {
             if (!source.gameObject.activeSelf) return;
 
