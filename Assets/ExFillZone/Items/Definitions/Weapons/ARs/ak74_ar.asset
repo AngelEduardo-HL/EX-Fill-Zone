@@ -36,6 +36,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ef260d02000000000000000000000065, type: 2}
   - {fileID: 11400000, guid: ef260d02000000000000000000000066, type: 2}
   internalMagazine: 0
+  gameWeaponRole: 2
   icon: {fileID: 21300000, guid: c77360df6866b0746afb38b128a9898b, type: 3}
   worldPrefab: {fileID: 0}
   equippedPrefab: {fileID: 8827640931639388873, guid: 2f5a2c2906499cf4daa93169aa7f6d7f, type: 3}
