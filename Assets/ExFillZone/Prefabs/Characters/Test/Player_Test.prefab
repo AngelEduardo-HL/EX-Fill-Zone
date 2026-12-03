@@ -947,6 +947,7 @@ GameObject:
   - component: {fileID: 852591623545884787}
   - component: {fileID: 7843273495718228726}
   - component: {fileID: -7933638194004599635}
+  - component: {fileID: 7251119877581883453}
   m_Layer: 0
   m_Name: Player_Test
   m_TagString: Player
@@ -1112,6 +1113,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Player.PlayerHealth
   maxHealth: 100
   defeatScene: Defeat
+--- !u!114 &7251119877581883453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7362181706505820130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b3a55b66b814903a0248f1d2f06a221, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Player.PlayerMedicalController
+  wheelRadius: 300
+  deadZone: 90
+  slotSize: 200
+  medicalModelSize: 0.9
 --- !u!1 &7561487795420187871
 GameObject:
   m_ObjectHideFlags: 0
