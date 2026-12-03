@@ -1,4 +1,5 @@
 using ExFillZone.Gameplay.Player;
+using ExFillZone.Gameplay.GameFlow;
 using UnityEngine;
 
 namespace ExFillZone.Gameplay.Inventory
@@ -11,6 +12,11 @@ namespace ExFillZone.Gameplay.Inventory
         [SerializeField] private PlayerEquipmentPanelUI equipmentPanel;
         [SerializeField] private InventoryGridView groundView;
         [SerializeField] private InventoryDragController dragController;
+
+        [Header("Playtest loadout")]
+        [SerializeField] private bool playtestMode = true;
+        [SerializeField] private ItemDefinition starterWeapon;
+        [SerializeField, Min(0)] private int spareMagazines = 2;
 
         [Header("Test Items")]
         [SerializeField] private ItemDefinition rifleDefinition;
@@ -35,6 +41,7 @@ namespace ExFillZone.Gameplay.Inventory
 
         private void Start()
         {
+            if (playtestMode) { StartPlaytest(); return; }
             if (playerPanels == null || equipmentPanel == null || groundView == null ||
                 dragController == null || rifleDefinition == null || medkitDefinition == null ||
                 rigDefinition == null || backpackDefinition == null ||
@@ -126,6 +133,39 @@ namespace ExFillZone.Gameplay.Inventory
             Debug.Log("[VisualTest] F7: Rig | F8: Backpack | F9: Helmet | F10: BodyArmor", this);
         }
 
+        private void StartPlaytest()
+        {
+            if (playerPanels == null || equipmentPanel == null || groundView == null || dragController == null ||
+                starterWeapon == null || !starterWeapon.AcceptsMagazine(starterWeapon.DefaultMagazine))
+            { Debug.LogError("[Playtest] Missing inventory or starter weapon.", this); return; }
+
+            character = GetComponent<CharacterInventory>();
+            dragController.Bind(character);
+            equipmentPanel.ConfigureDrag(dragController);
+            ground = new InventoryGrid(7, 1, true, true);
+            if (!character.Equipment.TryEquipNew(starterWeapon, EquipmentSlotType.PrimaryWeapon))
+                Debug.LogError("[Playtest] Could not equip starter weapon.", this);
+            for (int i = 0; i < spareMagazines; i++)
+            {
+                ItemInstance magazine = new ItemInstance(starterWeapon.DefaultMagazine);
+                magazine.AddRounds(starterWeapon.DefaultAmmo, magazine.Definition.MagazineCapacity);
+                if (!character.Pockets.TryAutoPlace(magazine)) Debug.LogError("[Playtest] No space for starter magazine.", this);
+            }
+            character.SelectWeapon(1);
+            playerPanels.Bind(character);
+            equipmentPanel.Bind(character);
+            groundView.ShowGrid(ground);
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player == null) { Debug.LogError("[Playtest] Missing Player.", this); return; }
+            groundController = GetComponent<GroundInventoryController>();
+            if (groundController == null) groundController = gameObject.AddComponent<GroundInventoryController>();
+            groundController.Bind(player.transform, groundView, dragController, ground, groundRadius);
+            groundController.Sync(true);
+            if (player.TryGetComponent(out PlayerHealth health)) health.BindInventory(character);
+            if (player.TryGetComponent(out PlayerShooter shooter)) shooter.BindInventory(character);
+            PlaytestLeaderboard.BindInventory(character);
+        }
+
         private void SpawnTestItems(Transform player)
         {
             GroundTestCatalog catalog = testCatalog != null ? testCatalog : Resources.Load<GroundTestCatalog>("GroundTestCatalog");
@@ -156,7 +196,7 @@ namespace ExFillZone.Gameplay.Inventory
 
         private void Update()
         {
-            if (character == null || ground == null) return;
+            if (playtestMode || character == null || ground == null) return;
 
             if (Input.GetKeyDown(KeyCode.F7))
                 ToggleEquipment(EquipmentSlotType.TacticalRig, rigItem);
