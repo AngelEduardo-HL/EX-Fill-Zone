@@ -276,6 +276,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Loot.LootCrate
   minMoney: 100
   maxMoney: 500
+  lootTable: {fileID: 11400000, guid: a5b13331c1014b25b61caa897182ef08, type: 2}
+  containerNameOverride: 
+  giveMoneyOnOpen: 0
   lid: {fileID: 7915428038689113532}
   openRotationOffset: {x: 0, y: 0, z: 100}
   openDuration: 0.45

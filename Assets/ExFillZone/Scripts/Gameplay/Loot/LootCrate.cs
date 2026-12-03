@@ -1,4 +1,5 @@
 using DG.Tweening;
+using ExFillZone.Gameplay.Inventory;
 using UnityEngine;
 using System;
 
@@ -9,6 +10,20 @@ namespace ExFillZone.Gameplay.Loot
         [Header("Loot")]
         [SerializeField, Min(0)] private int minMoney = 100;
         [SerializeField, Min(0)] private int maxMoney = 500;
+
+        [Header("Map container")]
+        [SerializeField] private MapLootTable lootTable;
+        [SerializeField] private string containerNameOverride;
+        public bool HasInventory => lootTable != null;
+        public InventoryGrid Inventory { get; private set; }
+        public string ContainerName => !string.IsNullOrWhiteSpace(containerNameOverride) ? containerNameOverride : lootTable != null ? lootTable.ContainerName : name;
+
+        public bool TryOpenInventory()
+        {
+            if (!HasInventory || !IsOpened || Inventory == null) return false;
+            ContainerLootUIController ui = FindFirstObjectByType<ContainerLootUIController>();
+            return ui != null && ui.OpenLoot(this);
+        }
 
         [Header("Reward Mode")]
         [SerializeField] private bool giveMoneyOnOpen = true;
@@ -59,6 +74,7 @@ namespace ExFillZone.Gameplay.Loot
 
         private void GiveLoot()
         {
+            if (HasInventory) { if (Inventory == null) Inventory = lootTable.Generate(); return; }
             if (!giveMoneyOnOpen) return;
 
             int money = UnityEngine.Random.Range(minMoney, maxMoney + 1);

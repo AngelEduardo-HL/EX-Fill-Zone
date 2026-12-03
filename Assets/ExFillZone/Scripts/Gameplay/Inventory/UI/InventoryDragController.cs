@@ -68,6 +68,7 @@ namespace ExFillZone.Gameplay.Inventory
             character = inventory;
             discardZone?.SetVisible(false);
             enemyLootUI?.ConfigureDrag(this);
+            externalLootView?.ConfigureDrag(this);
         }
 
         private void Update()
@@ -732,6 +733,7 @@ namespace ExFillZone.Gameplay.Inventory
                     if (backpack != null && backpack.TryGetDropPosition(pointerPosition, pointerCamera, movingItem, rotated, out position)) return backpack;
                 }
 
+                if (externalLootView != null && externalLootView.TryGetDropPosition(pointerPosition, pointerCamera, movingItem, rotated, out position)) return externalLootView;
                 if (groundView != null && groundView.TryGetDropPosition(pointerPosition, pointerCamera, movingItem, rotated, out position)) return groundView;
             }
 

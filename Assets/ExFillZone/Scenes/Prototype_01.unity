@@ -12460,6 +12460,7 @@ GameObject:
   - component: {fileID: 3141592656}
   - component: {fileID: 3141592657}
   - component: {fileID: 3141592658}
+  - component: {fileID: 790000001}
   m_Layer: 0
   m_Name: InventoryVisualTest
   m_TagString: Untagged
@@ -12581,7 +12582,7 @@ MonoBehaviour:
   rigView: {fileID: 260767831}
   backpackView: {fileID: 860088069}
   groundView: {fileID: 1488941164}
-  externalLootView: {fileID: 0}
+  externalLootView: {fileID: 708282297}
   groundAsTemporaryLoot: 1
   playerPanels: {fileID: 845555807}
   equipmentPanel: {fileID: 2041872656}
@@ -33927,3 +33928,21 @@ SceneRoots:
   - {fileID: 1037590908}
   - {fileID: 934110297}
   - {fileID: 4630263191304684981}
+--- !u!114 &790000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845555803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5b13331c1014b25b61caa897182ef07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Inventory.ContainerLootUIController
+  inventoryMenu: {fileID: 3141592656}
+  dragController: {fileID: 845555808}
+  groundPanel: {fileID: 1015070303}
+  containerPanel: {fileID: 1993571007}
+  containerGrid: {fileID: 708282297}
+  containerName: {fileID: 790188258}
