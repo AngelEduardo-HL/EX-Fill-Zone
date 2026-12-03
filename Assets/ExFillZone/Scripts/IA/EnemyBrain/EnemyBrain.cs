@@ -225,7 +225,7 @@ namespace ExFillZone.AI.Enemy
             }
 
             CurrentState = shooting ? EnemyState.Attacking : EnemyState.Chasing;
-            ThisTask.debugInfo = shooting ? "Combate táctico" : "Posicionamiento táctico";
+            ThisTask.debugInfo = combatTactics.CurrentTactic;
         }
 
         // =====================================

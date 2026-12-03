@@ -2,6 +2,8 @@ using UnityEngine;
 
 namespace ExFillZone.Gameplay.Inventory
 {
+    public enum GameWeaponRole { Neutral, Close, Standard, Precision }
+
     public enum MedicalEffect { None, Regeneration, Instant, Bandage }
 
     [CreateAssetMenu(fileName = "Item_New", menuName = "ExFillZone/Inventory/Item Definition")]
@@ -31,6 +33,10 @@ namespace ExFillZone.Gameplay.Inventory
         [SerializeField] private ItemDefinition[] compatibleMagazines;
         [SerializeField] private ItemDefinition[] ammoVariants;
         [SerializeField] private bool internalMagazine;
+
+        [Header("AI gameplay role")]
+        [SerializeField] private GameWeaponRole gameWeaponRole;
+        public GameWeaponRole WeaponRole => category == ItemCategory.Weapon ? gameWeaponRole : GameWeaponRole.Neutral;
 
         [Header("Medical gameplay")]
         [SerializeField] private MedicalEffect medicalEffect;
