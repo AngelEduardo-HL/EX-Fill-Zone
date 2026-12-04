@@ -14,7 +14,7 @@ namespace ExFillZone.Gameplay.Inventory
         [SerializeField] private InventoryDragController dragController;
 
         [Header("Playtest loadout")]
-        [SerializeField] private bool playtestMode = true;
+        [SerializeField] private bool playtestMode;
         [SerializeField] private ItemDefinition starterWeapon;
         [SerializeField, Min(0)] private int spareMagazines = 2;
 

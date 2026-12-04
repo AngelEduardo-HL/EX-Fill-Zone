@@ -21,7 +21,7 @@ namespace ExFillZone.Gameplay.GameFlow
 
         private void Start()
         {
-            RunLoot.Reset();
+            PlaytestLeaderboard.BeginMatch();
 
             remainingTime = matchDuration;
             UpdateText();
@@ -29,7 +29,7 @@ namespace ExFillZone.Gameplay.GameFlow
 
         private void Update()
         {
-            if (finished) return;
+            if (finished || PlaytestLeaderboard.HasCaptured) return;
 
             remainingTime = Mathf.Max(remainingTime - Time.deltaTime, 0f);
             UpdateText();

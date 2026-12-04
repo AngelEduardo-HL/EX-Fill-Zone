@@ -1,5 +1,6 @@
 using ExFillZone.Gameplay.Combat;
 using ExFillZone.Gameplay.Inventory;
+using ExFillZone.Gameplay.GameFlow;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System;
@@ -89,14 +90,14 @@ namespace ExFillZone.Gameplay.Player
 
         public override void TakeProjectileDamage(float damage, float protectionBypass)
         {
-            if (isDead || damage <= 0f) return;
+            if (isDead || PlaytestLeaderboard.HasCaptured || damage <= 0f) return;
             float resolved = inventory != null ? inventory.Equipment.ResolveProjectileDamage(damage, protectionBypass) : damage;
             TakeDamage(resolved);
         }
 
         public override void TakeDamage(float damage)
         {
-            if (isDead || damage <= 0f)
+            if (isDead || PlaytestLeaderboard.HasCaptured || damage <= 0f)
             {
                 return;
             }

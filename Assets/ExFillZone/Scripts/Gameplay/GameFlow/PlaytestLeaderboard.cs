@@ -27,6 +27,12 @@ namespace ExFillZone.Gameplay.GameFlow
             RunLoot.Reset();
         }
 
+        public static void BeginMatch()
+        {
+            captured = recorded = false;
+            RunLoot.Reset();
+        }
+
         public static void BindInventory(CharacterInventory character) => inventory = character;
 
         public static void Capture()
@@ -34,6 +40,7 @@ namespace ExFillZone.Gameplay.GameFlow
             if (captured) return;
             captured = true;
             if (inventory != null) RunLoot.SetExtractedTotal(inventory.TotalValue);
+            else Debug.LogWarning("[Leaderboard] Extraction without bound inventory.");
         }
 
         private static SaveData Load()
