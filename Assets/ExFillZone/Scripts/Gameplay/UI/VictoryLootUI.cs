@@ -1,4 +1,5 @@
 using DG.Tweening;
+using ExFillZone.Gameplay.GameFlow;
 using ExFillZone.Gameplay.Loot;
 using TMPro;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace ExFillZone.Gameplay.UI
 
         private void Start()
         {
+            PlaytestLeaderboard.RecordVictory();
             if (moneyText == null) return;
 
             int displayedMoney = 0;

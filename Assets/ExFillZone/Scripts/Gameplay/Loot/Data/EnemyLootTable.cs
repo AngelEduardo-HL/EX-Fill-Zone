@@ -58,6 +58,29 @@ namespace ExFillZone.Gameplay.Loot
         [SerializeField] private WeightedItemPool primaryWeapons = new WeightedItemPool();
         [SerializeField] private WeightedItemPool secondaryWeapons = new WeightedItemPool();
 
+        [Header("Ammunition Reserves (per equipped weapon)")]
+        [SerializeField, Min(0)] private int spareMagazinesPerWeapon = 1;
+        [SerializeField, Min(0)] private int looseAmmoPerWeapon = 10;
+
+        [Header("Ammo variant weights (HP / FMJ / AP)")]
+        [SerializeField, Min(0)] private int hpWeight = 35;
+        [SerializeField, Min(0)] private int fmjWeight = 60;
+        [SerializeField, Min(0)] private int apWeight = 5;
+
+        public ItemDefinition RollAmmo(ItemDefinition weapon)
+        {
+            if (weapon == null) return null;
+            ItemDefinition[] variants = weapon.AmmoVariants;
+            if (variants == null || variants.Length != 3) return weapon.DefaultAmmo;
+            int hp = Mathf.Max(0, hpWeight), fmj = Mathf.Max(0, fmjWeight), ap = Mathf.Max(0, apWeight);
+            if (hp + fmj + ap == 0) return weapon.DefaultAmmo;
+            int roll = UnityEngine.Random.Range(0, hp + fmj + ap);
+            return variants[roll < hp ? 0 : roll < hp + fmj ? 1 : 2] ?? weapon.DefaultAmmo;
+        }
+
+        public int SpareMagazinesPerWeapon => Mathf.Max(0, spareMagazinesPerWeapon);
+        public int LooseAmmoPerWeapon => Mathf.Max(0, looseAmmoPerWeapon);
+
         [Header("Additional Loot")]
         [SerializeField, Min(0)] private int minExtraItems = 0;
         [SerializeField, Min(0)] private int maxExtraItems = 2;

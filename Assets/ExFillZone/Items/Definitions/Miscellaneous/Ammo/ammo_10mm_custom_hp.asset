@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f36d978345ae6e9468e57fb768065c52, type: 3}
+  m_Name: ammo_10mm_custom_hp
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Inventory.ItemDefinition
+  itemId: ammo_10mm_custom_hp
+  displayName: '.10 mm HP'
+  category: 2
+  description: 'EX-Fill Zone fictional gameplay stats; not real-world specifications.'
+  gridSize: {x: 1, y: 1}
+  weight: 0.025
+  value: 90
+  maxStack: 20
+  maxDurability: 0
+  ammoFamily: '.10 mm'
+  magazineCapacity: 0
+  ammoDamage: 43
+  ammoPenetration: 0.1
+  defaultMagazine: {fileID: 0}
+  defaultAmmo: {fileID: 0}
+  startingRounds: 0
+  compatibleMagazines: []
+  ammoVariants: []
+  internalMagazine: 0
+  icon: {fileID: 21300000, guid: ff69e70370188f343997417569edfb22, type: 3}
+  worldPrefab: {fileID: 7666586616443011540, guid: a66ef6c51876950419bf5ee681b1d33b, type: 3}
+  equippedPrefab: {fileID: 0}

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f36d978345ae6e9468e57fb768065c52, type: 3}
+  m_Name: svd_awp
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Inventory.ItemDefinition
+  itemId: svd_awp
+  displayName: SVD
+  category: 4
+  description: 
+  gridSize: {x: 6, y: 2}
+  weight: 4.38
+  value: 66000
+  maxStack: 1
+  maxDurability: 100
+  ammoFamily: '7.62x54'
+  magazineCapacity: 0
+  ammoDamage: 25
+  ammoPenetration: 0
+  defaultMagazine: {fileID: 11400000, guid: ef260d020000000000000000000000d3, type: 2}
+  defaultAmmo: {fileID: 11400000, guid: ef260d02000000000000000000000077, type: 2}
+  startingRounds: 10
+  compatibleMagazines:
+  - {fileID: 11400000, guid: ef260d020000000000000000000000d3, type: 2}
+  ammoVariants:
+  - {fileID: 11400000, guid: ef260d02000000000000000000000076, type: 2}
+  - {fileID: 11400000, guid: ef260d02000000000000000000000077, type: 2}
+  - {fileID: 11400000, guid: ef260d02000000000000000000000078, type: 2}
+  internalMagazine: 0
+  gameWeaponRole: 3
+  icon: {fileID: 21300000, guid: d56eb919f795ed748b9f2d1bac01ce4c, type: 3}
+  worldPrefab: {fileID: 0}
+  equippedPrefab: {fileID: 3629791847611199102, guid: 33aad1771ea0fe44eb3c002cd41f2d65, type: 3}

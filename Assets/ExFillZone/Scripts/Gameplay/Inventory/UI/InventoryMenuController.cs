@@ -128,6 +128,7 @@ namespace ExFillZone.Gameplay.Inventory
                 previousLockMode = Cursor.lockState;
 
                 PauseGameplay();
+                dragController?.RefreshInventory();
                 crosshairUI?.OnInventoryOpened();
 
                 Cursor.lockState = CursorLockMode.None;

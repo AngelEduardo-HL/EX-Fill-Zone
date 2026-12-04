@@ -298,7 +298,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4a041dbb42810f0429d277ba02ce3f4e, type: 2}
+  - {fileID: 2100000, guid: 7c37a4fbec476474f9cbe15e89686812, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -603,7 +603,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4a041dbb42810f0429d277ba02ce3f4e, type: 2}
+  - {fileID: 2100000, guid: ec8b2c855e9b196438912ca7f451687f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -693,7 +693,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4a041dbb42810f0429d277ba02ce3f4e, type: 2}
+  - {fileID: 2100000, guid: fca57d5208d40f349be6588d0e0c680e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -783,7 +783,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4a041dbb42810f0429d277ba02ce3f4e, type: 2}
+  - {fileID: 2100000, guid: 0762f6d40291b1f46826e255ea46e52b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -829,6 +829,7 @@ GameObject:
   - component: {fileID: 2428524595656038523}
   - component: {fileID: 3347950303678928556}
   - component: {fileID: 1139272526004552011}
+  - component: {fileID: 7000000000000000504}
   m_Layer: 0
   m_Name: EnemyTest_HUNTER
   m_TagString: Untagged
@@ -849,10 +850,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 7752826740317421571}
   - {fileID: 7552035656381043657}
   - {fileID: 794194424683089902}
   - {fileID: 7137140542474851378}
-  - {fileID: 3491412035069204790}
   - {fileID: 9158774964187866553}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -996,12 +997,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80c7ff4f7b693904884ea20356154fcf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.AI.Enemy.Combat.EnemyShooter
-  weapon: {fileID: 5084388313434301274}
-  muzzle: {fileID: 4222467549908891338}
+  weapon: {fileID: 0}
+  muzzle: {fileID: 0}
   shootRange: 10
   stopRange: 5
   shootCooldown: 0.75
   turnSpeed: 360
+  weaponSocket: {fileID: 0}
+  reloadDuration: 2
+  enemyAmmoDamageMultiplier: 0.25
+  logAmmoChanges: 0
 --- !u!114 &1637748338920678957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1017,6 +1022,13 @@ MonoBehaviour:
   director: {fileID: 0}
   gunshotPriority: 60
   investigationTime: 2.5
+  maxTravelTime: 10
+  maxSearchPoints: 5
+  minInspectTime: 2
+  maxInspectTime: 4
+  lookAroundSpeed: 65
+  returnHomeChance: 0.5
+  returnHomeTimeout: 25
 --- !u!114 &5215573625886253422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1120,6 +1132,66 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Enemies.EnemyLoadoutGenerator
   profile: {fileID: 11400000, guid: 3e95ab8c3ec20be408690e68d7c0bbc6, type: 2}
   lootTableOverride: {fileID: 0}
+--- !u!114 &7000000000000000504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6011252803969196441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76d2a43a89e4d65b7c1872ed5964f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.AI.Enemy.Combat.EnemyCombatTactics
+  loadoutGenerator: {fileID: 1139272526004552011}
+  shooter: {fileID: 130090420713302198}
+  militant:
+    preferredDistance: 6
+    retreatDistance: 2.2
+    decisionInterval: 0.45
+    strafeDistance: 0
+    strafeInterval: 2
+    speedMultiplier: 1
+  marksman:
+    preferredDistance: 8.5
+    retreatDistance: 7.5
+    decisionInterval: 0.4
+    strafeDistance: 0
+    strafeInterval: 2
+    speedMultiplier: 0.9
+  assault:
+    preferredDistance: 2.4
+    retreatDistance: 0
+    decisionInterval: 0.2
+    strafeDistance: 2.3
+    strafeInterval: 1.2
+    speedMultiplier: 1.4
+  hunter:
+    preferredDistance: 6.5
+    retreatDistance: 4
+    decisionInterval: 0.25
+    strafeDistance: 4.5
+    strafeInterval: 1.8
+    speedMultiplier: 1.2
+  navMeshSampleDistance: 2
+  distanceTolerance: 0.75
+  adaptiveEquipment: 1
+  cautiousThreshold: 0.42
+  confidentThreshold: 0.78
+  attitudeHysteresis: 0.06
+  criticalHealthThreshold: 0.2
+  weaponRoleInfluence: 0.2
+  attitude: 0
+  confidenceScore: 0
+  healthRatio: 0
+  armorRatio: 0
+  ammoRatio: 0
+  hasReloadReserve: 0
+  activeWeaponRole: 0
+  effectivePreferredDistance: 0
+  logTacticalChanges: 1
+  currentTactic: Inactive
 --- !u!1 &6101293466445752823
 GameObject:
   m_ObjectHideFlags: 0
@@ -1186,7 +1258,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4a041dbb42810f0429d277ba02ce3f4e, type: 2}
+  - {fileID: 2100000, guid: 030f52b70856d1641ac732bd57c15a41, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1314,7 +1386,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4a041dbb42810f0429d277ba02ce3f4e, type: 2}
+  - {fileID: 2100000, guid: 7279a5d2d941b8f44893a3cfbfd4e992, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1404,7 +1476,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4a041dbb42810f0429d277ba02ce3f4e, type: 2}
+  - {fileID: 2100000, guid: d084a5b28f54f5b4d99f0dd38dc44414, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1503,6 +1575,37 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8663546071210679843
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7752826740317421571}
+  m_Layer: 0
+  m_Name: WeaponSocket
+  m_TagString: Untagged
+  m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7752826740317421571
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8663546071210679843}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.70515, y: -0.07011998, z: -0.048150003}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1938187373185866127}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8940409491307806667
 GameObject:
   m_ObjectHideFlags: 0
@@ -1534,81 +1637,3 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1938187373185866127}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &572419295818193759
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1938187373185866127}
-    m_Modifications:
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.71500003
-      objectReference: {fileID: 0}
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.50000006
-      objectReference: {fileID: 0}
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.000000029802326
-      objectReference: {fileID: 0}
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -180
-      objectReference: {fileID: 0}
-    - target: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4380181933631477971, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-      propertyPath: m_Name
-      value: E_Weapon
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
---- !u!4 &3491412035069204790 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3999857200280388201, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-  m_PrefabInstance: {fileID: 572419295818193759}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &4222467549908891338 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4424948865111453077, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-  m_PrefabInstance: {fileID: 572419295818193759}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &5084388313434301274 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4719425421487421445, guid: 9ef87f7321af4884f8534e1ffd4a0e59, type: 3}
-  m_PrefabInstance: {fileID: 572419295818193759}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3678a3ddb3464824d898b22dab1d56b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Combat.ProjectileWeapon

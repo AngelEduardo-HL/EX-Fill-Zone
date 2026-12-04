@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f36d978345ae6e9468e57fb768065c52, type: 3}
+  m_Name: car_medical_medkit
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Inventory.ItemDefinition
+  itemId: car_medkit
+  displayName: CAR Medkit
+  category: 1
+  description: 
+  gridSize: {x: 2, y: 2}
+  weight: 0.5
+  value: 500
+  maxStack: 1
+  maxDurability: 0
+  medicalEffect: 1
+  medicalUseSeconds: 5
+  medicalHealMin: 60
+  medicalHealMax: 60
+  medicalRegenSeconds: 45
+  icon: {fileID: 21300000, guid: d13cccaec19b16f499e5f41be90e76bb, type: 3}
+  worldPrefab: {fileID: 4853337489152532326, guid: 268c14bd81bcfaf40898a23304510252, type: 3}
+  equippedPrefab: {fileID: 0}

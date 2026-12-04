@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f36d978345ae6e9468e57fb768065c52, type: 3}
+  m_Name: ammo_762x51_hp
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Inventory.ItemDefinition
+  itemId: ammo_762x51_hp
+  displayName: '7.62x51 HP'
+  category: 2
+  description: 'EX-Fill Zone fictional gameplay stats; not real-world specifications.'
+  gridSize: {x: 1, y: 1}
+  weight: 0.018
+  value: 50
+  maxStack: 40
+  maxDurability: 0
+  ammoFamily: '7.62x51'
+  magazineCapacity: 0
+  ammoDamage: 36
+  ammoPenetration: 0.1
+  defaultMagazine: {fileID: 0}
+  defaultAmmo: {fileID: 0}
+  startingRounds: 0
+  compatibleMagazines: []
+  ammoVariants: []
+  internalMagazine: 0
+  icon: {fileID: 21300000, guid: d513be1f22e9a4945a6268003ddf5a2e, type: 3}
+  worldPrefab: {fileID: 5570409657202256011, guid: 8132f40a8a04c4b41a024b48ea0e6f6b, type: 3}
+  equippedPrefab: {fileID: 0}

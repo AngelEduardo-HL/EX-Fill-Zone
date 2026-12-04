@@ -38,7 +38,7 @@ namespace ExFillZone.Gameplay.Loot
         {
             if (!playerInside || playerInput == null || lootCrate == null) return;
 
-            if (enemyLoot != null)
+            if (enemyLoot != null || lootCrate.HasInventory)
             {
                 if (waitingForOpen) return;
 
@@ -61,7 +61,7 @@ namespace ExFillZone.Gameplay.Loot
         private void OnTriggerEnter(Collider other)
         {
             if (lootCrate == null) return;
-            if (enemyLoot == null && (interactionUsed || lootCrate.IsOpened)) return;
+            if (enemyLoot == null && !lootCrate.HasInventory && (interactionUsed || lootCrate.IsOpened)) return;
 
             PlayerInputReader input = other.GetComponentInParent<PlayerInputReader>();
             if (input == null) return;
@@ -85,7 +85,7 @@ namespace ExFillZone.Gameplay.Loot
 
         private void Interact()
         {
-            if (enemyLoot != null)
+            if (enemyLoot != null || lootCrate.HasInventory)
             {
                 if (!lootCrate.IsOpened)
                 {
@@ -103,7 +103,7 @@ namespace ExFillZone.Gameplay.Loot
                     return;
                 }
 
-                if (enemyLoot.TryOpenInventory()) HidePrompt();
+                if (TryOpenInventory()) HidePrompt();
                 return;
             }
 
@@ -131,9 +131,11 @@ namespace ExFillZone.Gameplay.Loot
             lootCrate.OpenCompleted -= HandleOpenCompleted;
             waitingForOpen = false;
 
-            if (playerInside && enemyLoot != null && enemyLoot.TryOpenInventory())
+            if (playerInside && TryOpenInventory())
                 HidePrompt();
         }
+
+        private bool TryOpenInventory() => enemyLoot != null ? enemyLoot.TryOpenInventory() : lootCrate != null && lootCrate.TryOpenInventory();
 
         private void ShowPrompt()
         {

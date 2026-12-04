@@ -26,6 +26,56 @@ namespace ExFillZone.Gameplay.Player
 
         private PlayerInputReader inputReader;
         private PlayerMotor playerMotor;
+        private PlayerShooter shooter;
+
+        private Vector2 recoilOffset;
+        private Vector2 recoveryStart;
+        private float recoveryElapsed;
+        private float recoveryDuration = 0.5f;
+
+        public bool MedicalWheelOpen => shooter != null && shooter.MedicalWheelOpen;
+        public Vector2 RecoilOffset => recoilOffset;
+        public Vector2 EffectiveScreenPosition
+        {
+            get
+            {
+                Vector2 position = (Vector2)inputReader.MouseScreenPosition;
+                if (IsAiming) position += recoilOffset * (Screen.height / 1080f);
+                return position;
+            }
+        }
+
+        public void ClearRecoil()
+        {
+            recoilOffset = Vector2.zero;
+            recoveryStart = Vector2.zero;
+            recoveryElapsed = 0f;
+        }
+
+        public void ApplyRecoil(Vector2 kick, float maximumOffset, float recoveryTime)
+        {
+            recoilOffset = Vector2.ClampMagnitude(recoilOffset + kick, Mathf.Max(0f, maximumOffset));
+            recoveryStart = recoilOffset;
+            recoveryElapsed = 0f;
+            recoveryDuration = Mathf.Max(0.01f, recoveryTime);
+        }
+
+        private void UpdateRecoil()
+        {
+            if (recoilOffset.sqrMagnitude <= 0f) return;
+            recoveryElapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(recoveryElapsed / recoveryDuration);
+            recoilOffset = Vector2.Lerp(recoveryStart, Vector2.zero, t * t * (3f - 2f * t));
+        }
+
+        public Vector3 GetShotDirection(Vector3 origin)
+        {
+            Ray ray = aimCamera.ScreenPointToRay(EffectiveScreenPosition);
+            Plane plane = new Plane(Vector3.up, origin);
+            if (!plane.Raycast(ray, out float distance)) return AimDirection;
+            Vector3 direction = ray.GetPoint(distance) - origin;
+            return direction.sqrMagnitude > 0.001f ? direction.normalized : AimDirection;
+        }
 
         public Vector3 AimPoint { get; private set; }
 
@@ -33,10 +83,11 @@ namespace ExFillZone.Gameplay.Player
 
         public bool IsAiming =>
             inputReader != null &&
-            inputReader.AimHeld;
+            inputReader.AimHeld && (shooter == null || !shooter.MedicalBusy);
 
         private void Awake()
         {
+            shooter = GetComponent<PlayerShooter>();
             inputReader =
                 GetComponent<PlayerInputReader>();
 
@@ -56,7 +107,7 @@ namespace ExFillZone.Gameplay.Player
             if (aimCamera == null)
             {
                 Debug.LogError(
-                    "PlayerAimController necesita una c·mara.",
+                    "PlayerAimController necesita una c√°mara.",
                     this
                 );
 
@@ -79,6 +130,7 @@ namespace ExFillZone.Gameplay.Player
 
         private void Update()
         {
+            UpdateRecoil();
             UpdateAimPoint();
             UpdatePlayerRotation();
         }
@@ -87,7 +139,7 @@ namespace ExFillZone.Gameplay.Player
         {
             Ray mouseRay =
                 aimCamera.ScreenPointToRay(
-                    inputReader.MouseScreenPosition
+                    EffectiveScreenPosition
                 );
 
             Plane aimPlane =

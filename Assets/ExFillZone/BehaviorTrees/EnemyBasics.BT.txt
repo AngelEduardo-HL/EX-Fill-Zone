@@ -1,5 +1,11 @@
+
 tree("Root")
     fallback
+        sequence
+            CanSeePlayer
+            HasCombatTactics
+            FightTactically
+
         sequence
             CanSeePlayer
             InStopRange
@@ -10,7 +16,15 @@ tree("Root")
             ChasePlayer
 
         sequence
+            HasLastKnownPosition
+            SearchLastKnownPosition
+
+        sequence
             HasClue
             Investigate
+
+        sequence
+            HasReturnOrder
+            ReturnHome
 
         Idle

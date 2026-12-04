@@ -35,11 +35,30 @@ MonoBehaviour:
   primaryWeapons:
     rollChance: 100
     entries:
-    - item: {fileID: 11400000, guid: d0f2f5c0c2fb5724bfac95fde55f3fc2, type: 2}
+    - item: {fileID: 11400000, guid: fd5b0a5f99c1a824f896e02f06cbdb4d, type: 2}
+      weight: 100
+    - item: {fileID: 11400000, guid: 6c8f63aff467b7041820d5999c81ebd0, type: 2}
+      weight: 100
+    - item: {fileID: 11400000, guid: 58316fdff3e0cdf449d6149442377c80, type: 2}
+      weight: 100
+    - item: {fileID: 11400000, guid: 78bfc5a0f3dc09a49ac4e6215695ac2a, type: 2}
       weight: 100
   secondaryWeapons:
-    rollChance: 0
-    entries: []
+    rollChance: 50
+    entries:
+    - item: {fileID: 11400000, guid: fd5b0a5f99c1a824f896e02f06cbdb4d, type: 2}
+      weight: 100
+    - item: {fileID: 11400000, guid: 6c8f63aff467b7041820d5999c81ebd0, type: 2}
+      weight: 100
+    - item: {fileID: 11400000, guid: 58316fdff3e0cdf449d6149442377c80, type: 2}
+      weight: 100
+    - item: {fileID: 11400000, guid: 78bfc5a0f3dc09a49ac4e6215695ac2a, type: 2}
+      weight: 100
+  spareMagazinesPerWeapon: 1
+  looseAmmoPerWeapon: 10
+  hpWeight: 35
+  fmjWeight: 60
+  apWeight: 5
   minExtraItems: 2
   maxExtraItems: 4
   extraItems:
@@ -48,4 +67,12 @@ MonoBehaviour:
     - item: {fileID: 11400000, guid: ed14552b57fb524782e640bf50a5b226, type: 2}
       weight: 85
     - item: {fileID: 11400000, guid: dc3b8d00de485a8bbac827abe15beae4, type: 2}
+      weight: 15
+    - item: {fileID: 11400000, guid: fdaabf45a6e402f4796fcb0f4d328f60, type: 2}
+      weight: 15
+    - item: {fileID: 11400000, guid: fbd7e6b163558c2499992ecdf456d120, type: 2}
+      weight: 15
+    - item: {fileID: 11400000, guid: 507e5fc7740451269cbc3df3def91b3a, type: 2}
+      weight: 15
+    - item: {fileID: 11400000, guid: a5b3db43a7265e847a959d327237d9fc, type: 2}
       weight: 15

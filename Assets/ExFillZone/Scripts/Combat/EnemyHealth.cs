@@ -15,6 +15,7 @@ namespace ExFillZone.Gameplay.Combat
         [SerializeField] private GameObject ammoDrop;
         [SerializeField] private Transform dropPoint;
 
+        private CharacterInventory inventory;
         private float currentHealth;
         private bool isDead;
 
@@ -28,6 +29,14 @@ namespace ExFillZone.Gameplay.Combat
         private void Awake()
         {
             currentHealth = maxHealth;
+            inventory = GetComponent<CharacterInventory>();
+        }
+
+        public override void TakeProjectileDamage(float damage, float protectionBypass)
+        {
+            if (isDead || damage <= 0f) return;
+            float resolved = inventory != null ? inventory.Equipment.ResolveProjectileDamage(damage, protectionBypass) : damage;
+            TakeDamage(resolved);
         }
 
         public override void TakeDamage(float damage)
@@ -39,7 +48,7 @@ namespace ExFillZone.Gameplay.Combat
             HealthChanged?.Invoke(currentHealth, maxHealth);
             Damaged?.Invoke();
 
-            Debug.Log($"{name} recibió {damage} de daño. Vida: {currentHealth}/{maxHealth}", this);
+            Debug.Log($"{name} recibiÃ³ {damage} de daÃ±o. Vida: {currentHealth}/{maxHealth}", this);
 
             if (currentHealth <= 0f) Die();
         }

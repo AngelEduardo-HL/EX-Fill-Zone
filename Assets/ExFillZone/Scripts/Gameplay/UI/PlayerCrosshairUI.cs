@@ -82,9 +82,7 @@ namespace ExFillZone.Gameplay.UI
 
         private void Update()
         {
-            if (InventoryMenuController.IsOpen) return;
-
-            UpdateCrosshairPosition();
+            if (InventoryMenuController.IsOpen || playerAim.MedicalWheelOpen) return;
 
             bool aiming =
                 playerAim.IsAiming;
@@ -97,6 +95,11 @@ namespace ExFillZone.Gameplay.UI
                     aiming
                 );
             }
+        }
+
+        private void LateUpdate()
+        {
+            if (!InventoryMenuController.IsOpen && !playerAim.MedicalWheelOpen) UpdateCrosshairPosition();
         }
 
         private void FindPlayer()
@@ -135,7 +138,7 @@ namespace ExFillZone.Gameplay.UI
             RectTransformUtility
                 .ScreenPointToLocalPointInRectangle(
                     canvasRect,
-                    input.MouseScreenPosition,
+                    playerAim.EffectiveScreenPosition,
                     null,
                     out localPosition
                 );

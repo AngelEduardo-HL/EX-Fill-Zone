@@ -23,6 +23,7 @@ namespace ExFillZone.Gameplay.GameFlow
                 return;
             }
 
+            PlaytestLeaderboard.Capture();
             victoryActivated = true;
 
             SceneManager.LoadScene(victoryScene);
