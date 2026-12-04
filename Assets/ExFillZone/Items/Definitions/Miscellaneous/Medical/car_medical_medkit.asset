@@ -21,6 +21,11 @@ MonoBehaviour:
   value: 500
   maxStack: 1
   maxDurability: 0
+  medicalEffect: 1
+  medicalUseSeconds: 5
+  medicalHealMin: 60
+  medicalHealMax: 60
+  medicalRegenSeconds: 45
   icon: {fileID: 21300000, guid: d13cccaec19b16f499e5f41be90e76bb, type: 3}
-  worldPrefab: {fileID: 0}
+  worldPrefab: {fileID: 4853337489152532326, guid: 268c14bd81bcfaf40898a23304510252, type: 3}
   equippedPrefab: {fileID: 0}

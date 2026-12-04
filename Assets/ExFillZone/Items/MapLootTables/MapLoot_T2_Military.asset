@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5b13331c1014b25b61caa897182ef06, type: 3}
+  m_Name: MapLoot_T2_Military
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Loot.MapLootTable
+  containerName: MILITARY CRATE
+  columns: 7
+  minItems: 3
+  maxItems: 5
+  equipment:
+    rollChance: 100
+    entries:
+    - item: {fileID: 11400000, guid: 24ca4d76b6845db3a0091487d94345ea, type: 2}
+      weight: 20
+    - item: {fileID: 11400000, guid: 8b8f0205ceb25011ac96cb0778a1f242, type: 2}
+      weight: 20
+    - item: {fileID: 11400000, guid: 26eb30d3c6295c05b2a044bfa4cc0d3d, type: 2}
+      weight: 15
+    - item: {fileID: 11400000, guid: 1c1c35aae0f95d58915d9587a8cce406, type: 2}
+      weight: 15
+    - item: {fileID: 11400000, guid: 48c45911010e9194e8fc297b3a335fc2, type: 2}
+      weight: 12
+    - item: {fileID: 11400000, guid: e4ec8bd70a41f584792126bfaf419b3a, type: 2}
+      weight: 8
+    - item: {fileID: 11400000, guid: 54c945f135b67b44395e70a5e2b2292e, type: 2}
+      weight: 10
+  supplies:
+    rollChance: 100
+    entries:
+    - item: {fileID: 11400000, guid: ed14552b57fb524782e640bf50a5b226, type: 2}
+      weight: 18
+    - item: {fileID: 11400000, guid: dc3b8d00de485a8bbac827abe15beae4, type: 2}
+      weight: 15
+    - item: {fileID: 11400000, guid: fdaabf45a6e402f4796fcb0f4d328f60, type: 2}
+      weight: 5
+    - item: {fileID: 11400000, guid: fbd7e6b163558c2499992ecdf456d120, type: 2}
+      weight: 5
+    - item: {fileID: 11400000, guid: 507e5fc7740451269cbc3df3def91b3a, type: 2}
+      weight: 3
+    - item: {fileID: 11400000, guid: a5b3db43a7265e847a959d327237d9fc, type: 2}
+      weight: 3
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000007a, type: 2}
+      weight: 12
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000064, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000065, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000066, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000067, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000068, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000069, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000006a, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000006b, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000006c, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000006d, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000006e, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000006f, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000070, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000071, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000072, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000073, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000074, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000075, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000076, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000077, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000078, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000079, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000007a, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000007b, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000007c, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000007d, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000007e, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d0200000000000000000000007f, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000080, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000081, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000082, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000083, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000084, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000085, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000086, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d02000000000000000000000087, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000c8, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000c9, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000ca, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000cb, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000cc, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000cd, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000ce, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000cf, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d0, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d1, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d2, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d3, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d4, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d5, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d6, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d7, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d8, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000d9, type: 2}
+      weight: 2
+    - item: {fileID: 11400000, guid: ef260d020000000000000000000000da, type: 2}
+      weight: 2

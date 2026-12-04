@@ -9,6 +9,9 @@ namespace ExFillZone.Gameplay.Inventory
         [SerializeField] private EquipmentTier tier = EquipmentTier.T1;
         [SerializeField, Range(0f, 100f)] private float mitigationPercent = 10f;
 
+        [SerializeField, Min(0f)] private float conditionLossPerHit = 4f;
+
+        public float ConditionLossPerHit => Mathf.Max(0f, conditionLossPerHit);
         public EquipmentTier Tier => tier;
         public float MitigationPercent => mitigationPercent;
 
@@ -17,7 +20,7 @@ namespace ExFillZone.Gameplay.Inventory
             if (MaxDurability <= 0f) return 0f;
 
             float condition = Mathf.Clamp01(currentDurability / MaxDurability);
-            return (mitigationPercent / 100f) * condition;
+            return Mathf.Clamp01(mitigationPercent / 100f) * condition;
         }
     }
 }

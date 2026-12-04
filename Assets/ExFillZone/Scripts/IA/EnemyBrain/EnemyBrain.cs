@@ -91,6 +91,7 @@ namespace ExFillZone.AI.Enemy
 
         private void Awake()
         {
+            ExFillZone.Gameplay.Inventory.WorldItem.ExcludeFromActor(transform);
             spawnPosition = transform.position;
             navigator = GetComponent<EnemyNavigator>();
             shooter = GetComponent<EnemyShooter>();
@@ -224,7 +225,7 @@ namespace ExFillZone.AI.Enemy
             }
 
             CurrentState = shooting ? EnemyState.Attacking : EnemyState.Chasing;
-            ThisTask.debugInfo = shooting ? "Combate táctico" : "Posicionamiento táctico";
+            ThisTask.debugInfo = combatTactics.CurrentTactic;
         }
 
         // =====================================

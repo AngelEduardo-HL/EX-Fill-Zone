@@ -67,6 +67,7 @@ namespace ExFillZone.Gameplay.Player
 
         private void Awake()
         {
+            ExFillZone.Gameplay.Inventory.WorldItem.ExcludeFromActor(transform);
             characterController =
                 GetComponent<CharacterController>();
 

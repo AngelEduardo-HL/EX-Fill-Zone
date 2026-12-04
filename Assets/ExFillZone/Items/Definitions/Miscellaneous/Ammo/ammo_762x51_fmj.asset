@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f36d978345ae6e9468e57fb768065c52, type: 3}
+  m_Name: ammo_762x51_fmj
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Inventory.ItemDefinition
+  itemId: ammo_762x51_fmj
+  displayName: '7.62x51 FMJ'
+  category: 2
+  description: 'EX-Fill Zone fictional gameplay stats; not real-world specifications.'
+  gridSize: {x: 1, y: 1}
+  weight: 0.018
+  value: 75
+  maxStack: 40
+  maxDurability: 0
+  ammoFamily: '7.62x51'
+  magazineCapacity: 0
+  ammoDamage: 30
+  ammoPenetration: 0.25
+  defaultMagazine: {fileID: 0}
+  defaultAmmo: {fileID: 0}
+  startingRounds: 0
+  compatibleMagazines: []
+  ammoVariants: []
+  internalMagazine: 0
+  icon: {fileID: 21300000, guid: d9c4d649722cded44b964be4a2d8f6da, type: 3}
+  worldPrefab: {fileID: 7113836121338562126, guid: f4396cd2afae66e44adee7e03c54deec, type: 3}
+  equippedPrefab: {fileID: 0}

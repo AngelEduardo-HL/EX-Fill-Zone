@@ -25,6 +25,7 @@ namespace ExFillZone.Gameplay.UI
         private float animationScale = 1.12f;
 
         private int lastAmmo = -1;
+        private int lastCapacity = -1;
 
         private void Start()
         {
@@ -60,20 +61,19 @@ namespace ExFillZone.Gameplay.UI
 
             UpdateAmmoText();
 
-            lastAmmo =
-                playerAmmo.CurrentAmmo;
+            lastAmmo = playerAmmo.CurrentAmmo;
+            lastCapacity = playerAmmo.MaxAmmo;
         }
 
         private void Update()
         {
-            if (playerAmmo.CurrentAmmo ==
-                lastAmmo)
+            if (playerAmmo.CurrentAmmo == lastAmmo && playerAmmo.MaxAmmo == lastCapacity)
             {
                 return;
             }
 
-            lastAmmo =
-                playerAmmo.CurrentAmmo;
+            lastAmmo = playerAmmo.CurrentAmmo;
+            lastCapacity = playerAmmo.MaxAmmo;
 
             UpdateAmmoText();
 

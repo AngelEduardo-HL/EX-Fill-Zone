@@ -26,3 +26,4 @@ MonoBehaviour:
   equippedPrefab: {fileID: 0}
   tier: 1
   mitigationPercent: 10
+  conditionLossPerHit: 4

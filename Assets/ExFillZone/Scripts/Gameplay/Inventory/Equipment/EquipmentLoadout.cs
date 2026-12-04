@@ -28,6 +28,32 @@ namespace ExFillZone.Gameplay.Inventory
             }
         }
 
+        // Fictional gameplay rule: combine equipped protection and reduce it by the ammo's bypass stat.
+        // Condition is stored on the actual item, so damage persists through all inventory transfers.
+        public float ResolveProjectileDamage(float damage, float protectionBypass)
+        {
+            if (damage <= 0f) return 0f;
+
+            float helmetProtection = GetArmorMitigation(helmet);
+            float bodyProtection = GetArmorMitigation(bodyArmor);
+            float protection = Mathf.Min(helmetProtection + bodyProtection, Mathf.Clamp01(maxArmorMitigation));
+            float effectiveProtection = protection * (1f - Mathf.Clamp01(protectionBypass));
+
+            if (effectiveProtection > 0f)
+            {
+                WearArmor(helmet, helmetProtection);
+                WearArmor(bodyArmor, bodyProtection);
+            }
+
+            return damage * (1f - effectiveProtection);
+        }
+
+        private static void WearArmor(ItemInstance item, float contribution)
+        {
+            if (contribution <= 0f || item?.Definition is not ArmorDefinition armor) return;
+            item.SetDurability(item.Durability - armor.ConditionLossPerHit);
+        }
+
         private float GetArmorMitigation(ItemInstance item)
         {
             if (item?.Definition is not ArmorDefinition armor) return 0f;

@@ -60,11 +60,15 @@ namespace ExFillZone.Gameplay.Inventory
 
         public bool IsDragging => movingItem != null;
 
+        private GroundInventoryController groundController;
+        public void BindGround(GroundInventoryController controller) => groundController = controller;
+
         public void Bind(CharacterInventory inventory)
         {
             character = inventory;
             discardZone?.SetVisible(false);
             enemyLootUI?.ConfigureDrag(this);
+            externalLootView?.ConfigureDrag(this);
         }
 
         private void Update()
@@ -82,6 +86,55 @@ namespace ExFillZone.Gameplay.Inventory
 
             if (Input.GetKeyDown(KeyCode.X))
                 DropHoveredItem();
+        }
+
+        private InventoryItemUI GetHoveredMedicalStack()
+        {
+            if (EventSystem.current == null || movingItem?.Definition?.IsMedical != true || movingItem.Definition.MaxStack <= 1 || sourceGrid == null) return null;
+            var pointer = new PointerEventData(EventSystem.current) { position = pointerPosition };
+            var results = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(pointer, results);
+            foreach (RaycastResult hit in results)
+            {
+                InventoryItemUI visual = hit.gameObject.GetComponentInParent<InventoryItemUI>();
+                if (visual?.Item == null || ReferenceEquals(visual.Item, movingItem)) continue;
+                if (!IsPlayerGrid(visual.SourceGrid?.Grid) || visual.Item.Definition != movingItem.Definition) return null;
+                return visual;
+            }
+            return null;
+        }
+
+        private InventoryItemUI GetHoveredMagazine()
+        {
+            if (EventSystem.current == null || movingItem?.Definition?.Category != ItemCategory.Ammunition || sourceGrid == null || !IsPlayerGrid(sourceGrid.Grid)) return null;
+            var pointer = new PointerEventData(EventSystem.current) { position = pointerPosition };
+            var results = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(pointer, results);
+            foreach (RaycastResult hit in results)
+            {
+                InventoryItemUI item = hit.gameObject.GetComponentInParent<InventoryItemUI>();
+                if (item?.Item == null || ReferenceEquals(item.Item, movingItem)) continue;
+                if (item.Item.Definition.Category != ItemCategory.Magazine || !IsPlayerGrid(item.SourceGrid?.Grid)) return null;
+                return item;
+            }
+            return null;
+        }
+
+        public void OnMagazineRightClicked(InventoryItemUI visual)
+        {
+            if (movingItem != null || visual?.Item == null || !IsPlayerGrid(visual.SourceGrid?.Grid)) return;
+            if (MagazineTransactions.TryUnload(visual.SourceGrid.Grid, visual.Item)) RefreshAll();
+        }
+
+        public void OnWeaponRightClicked(EquipmentSlotUI slot)
+        {
+            if (movingItem != null || slot?.Item == null || !ReferenceEquals(GetEquipmentOwner(slot), character?.Equipment)) return;
+            if (MagazineTransactions.TryEject(character, slot.Item)) RefreshAll();
+        }
+
+        public void RefreshInventory()
+        {
+            if (!IsDragging && character != null) RefreshAll();
         }
 
         // SHORTCUTS
@@ -442,6 +495,20 @@ namespace ExFillZone.Gameplay.Inventory
             UpdatePointer(eventData);
 
             bool success = false;
+            InventoryItemUI targetMedical = GetHoveredMedicalStack();
+            if (targetMedical != null)
+            {
+                success = InventoryTransfer.TryMergeMedical(sourceGrid.Grid, movingItem, targetMedical.SourceGrid.Grid, targetMedical.Item);
+                FinishDrag(success);
+                return;
+            }
+            InventoryItemUI targetMagazine = GetHoveredMagazine();
+            if (targetMagazine != null)
+            {
+                success = MagazineTransactions.TryLoad(sourceGrid.Grid, movingItem, targetMagazine.SourceGrid.Grid, targetMagazine.Item);
+                FinishDrag(success);
+                return;
+            }
 
             if (discardZone != null && discardZone.Contains(pointerPosition, pointerCamera))
             {
@@ -462,7 +529,12 @@ namespace ExFillZone.Gameplay.Inventory
 
                         if (sourceGrid != null)
                         {
-                            success = destination.TryEquipOrSwap(sourceGrid.Grid, movingItem, targetSlot.SlotType);
+                            if (ReferenceEquals(destination, character?.Equipment) && movingItem.Definition.Category == ItemCategory.Magazine)
+                                success = MagazineTransactions.TryInstallMagazine(character, targetSlot.Item, sourceGrid.Grid, movingItem);
+                            else if (ReferenceEquals(destination, character?.Equipment) && movingItem.Definition.Category == ItemCategory.Ammunition)
+                                success = MagazineTransactions.TryLoadInternal(character, targetSlot.Item, sourceGrid.Grid, movingItem);
+                            else
+                                success = destination.TryEquipOrSwap(sourceGrid.Grid, movingItem, targetSlot.SlotType);
                         }
                         else
                         {
@@ -516,7 +588,13 @@ namespace ExFillZone.Gameplay.Inventory
             if (destination == null) return false;
 
             if (sourceGrid != null)
+            {
+                if (ReferenceEquals(destination, character?.Equipment) && movingItem.Definition.Category == ItemCategory.Magazine)
+                    return MagazineTransactions.CanInstallMagazine(character, slot.Item, sourceGrid.Grid, movingItem);
+                if (ReferenceEquals(destination, character?.Equipment) && movingItem.Definition.Category == ItemCategory.Ammunition)
+                    return MagazineTransactions.CanLoadInternal(character, slot.Item, sourceGrid.Grid, movingItem);
                 return destination.CanEquipOrSwap(sourceGrid.Grid, movingItem, slot.SlotType);
+            }
 
             EquipmentLoadout source = GetEquipmentOwner(sourceSlot);
             if (source == null) return false;
@@ -580,9 +658,21 @@ namespace ExFillZone.Gameplay.Inventory
             else
             {
                 EquipmentSlotUI targetSlot = GetHoveredSlot();
+                InventoryItemUI targetMagazine = GetHoveredMagazine();
+                InventoryItemUI targetMedical = GetHoveredMedicalStack();
                 bool valid;
 
-                if (targetSlot != null)
+                if (targetMedical != null)
+                {
+                    previewRect.sizeDelta = sourceGrid.GetItemVisualSize(movingItem, rotated);
+                    valid = InventoryTransfer.CanMergeMedical(sourceGrid.Grid, movingItem, targetMedical.SourceGrid.Grid, targetMedical.Item);
+                }
+                else if (targetMagazine != null)
+                {
+                    previewRect.sizeDelta = sourceGrid.GetItemVisualSize(movingItem, rotated);
+                    valid = targetMagazine.Item.Definition.AcceptsAmmo(movingItem.Definition) && targetMagazine.Item.RoundCount < targetMagazine.Item.Definition.MagazineCapacity;
+                }
+                else if (targetSlot != null)
                 {
                     previewRect.sizeDelta = ((RectTransform)targetSlot.transform).rect.size;
                     valid = CanDropOnSlot(targetSlot);
@@ -643,6 +733,7 @@ namespace ExFillZone.Gameplay.Inventory
                     if (backpack != null && backpack.TryGetDropPosition(pointerPosition, pointerCamera, movingItem, rotated, out position)) return backpack;
                 }
 
+                if (externalLootView != null && externalLootView.TryGetDropPosition(pointerPosition, pointerCamera, movingItem, rotated, out position)) return externalLootView;
                 if (groundView != null && groundView.TryGetDropPosition(pointerPosition, pointerCamera, movingItem, rotated, out position)) return groundView;
             }
 
@@ -653,6 +744,7 @@ namespace ExFillZone.Gameplay.Inventory
 
         private void RefreshAll()
         {
+            groundController?.Sync();
             playerPanels?.Refresh();
             groundView?.Refresh();
             equipmentPanel?.Refresh();

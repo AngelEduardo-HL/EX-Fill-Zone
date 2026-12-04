@@ -21,6 +21,21 @@ MonoBehaviour:
   value: 25000
   maxStack: 1
   maxDurability: 100
+  ammoFamily: '12/70'
+  magazineCapacity: 0
+  ammoDamage: 25
+  ammoPenetration: 0
+  defaultMagazine: {fileID: 11400000, guid: ef260d020000000000000000000000dc, type: 2}
+  defaultAmmo: {fileID: 11400000, guid: ef260d02000000000000000000000086, type: 2}
+  startingRounds: 6
+  compatibleMagazines:
+  - {fileID: 11400000, guid: ef260d020000000000000000000000dc, type: 2}
+  ammoVariants:
+  - {fileID: 11400000, guid: ef260d02000000000000000000000085, type: 2}
+  - {fileID: 11400000, guid: ef260d02000000000000000000000086, type: 2}
+  - {fileID: 11400000, guid: ef260d02000000000000000000000087, type: 2}
+  internalMagazine: 1
+  gameWeaponRole: 1
   icon: {fileID: 21300000, guid: ea844204edd6c564c9859597753f0629, type: 3}
   worldPrefab: {fileID: 0}
-  equippedPrefab: {fileID: 0}
+  equippedPrefab: {fileID: 2551184897275323912, guid: fb0702894efae2c4f8b3fd34811b5975, type: 3}

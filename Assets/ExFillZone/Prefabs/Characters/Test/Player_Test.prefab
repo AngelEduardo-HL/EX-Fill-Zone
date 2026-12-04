@@ -422,7 +422,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3729856954841154464}
   m_Layer: 0
-  m_Name: Ornitorrinco
+  m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -447,6 +447,37 @@ Transform:
   - {fileID: 6312433804173340131}
   - {fileID: 5501555824899239270}
   - {fileID: 7576701168935044517}
+  m_Father: {fileID: 248527419025842622}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4115798966342932077
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3802923710346301588}
+  m_Layer: 0
+  m_Name: WeaponSocket
+  m_TagString: Untagged
+  m_Icon: {fileID: 2488908585195742037, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3802923710346301588
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4115798966342932077}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.70000005, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 248527419025842622}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4651368331240557325
@@ -915,6 +946,7 @@ GameObject:
   - component: {fileID: 852591623545884787}
   - component: {fileID: 7843273495718228726}
   - component: {fileID: -7933638194004599635}
+  - component: {fileID: 7251119877581883453}
   m_Layer: 0
   m_Name: Player_Test
   m_TagString: Player
@@ -936,7 +968,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3729856954841154464}
-  - {fileID: 6828255383054695353}
+  - {fileID: 3802923710346301588}
   - {fileID: 2900739981756106440}
   - {fileID: 1967704725464794423}
   m_Father: {fileID: 0}
@@ -1046,10 +1078,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a60cdc52af843e841aa1728067f0ab3a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Player.PlayerShooter
-  weapon: {fileID: 4287199228525574400}
-  muzzle: {fileID: 1387922892829675982}
-  gunshotEmitter: {fileID: 208556455219990814}
-  impulseSource: {fileID: 6441815004164223577}
+  weapon: {fileID: 0}
+  muzzle: {fileID: 0}
+  gunshotEmitter: {fileID: 0}
+  weaponSocket: {fileID: 3802923710346301588}
+  impulseSource: {fileID: 0}
   shakeForce: 0.15
 --- !u!114 &7843273495718228726
 MonoBehaviour:
@@ -1079,6 +1112,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Player.PlayerHealth
   maxHealth: 100
   defeatScene: Defeat
+--- !u!114 &7251119877581883453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7362181706505820130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b3a55b66b814903a0248f1d2f06a221, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Player.PlayerMedicalController
+  wheelRadius: 300
+  deadZone: 90
+  slotSize: 200
+  medicalModelSize: 0.9
 --- !u!1 &7561487795420187871
 GameObject:
   m_ObjectHideFlags: 0
@@ -1169,107 +1218,3 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1001 &8062123016778553515
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 248527419025842622}
-    m_Modifications:
-    - target: {fileID: 961737112951054865, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_Name
-      value: Vector9_SMG
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.6683067
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.027926564
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.21414553
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.70710915
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.0000010325952
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.7071045
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.0000010326005
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7856136846115768757, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-      propertyPath: director
-      value: 
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
---- !u!114 &208556455219990814 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7856136846115768757, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-  m_PrefabInstance: {fileID: 8062123016778553515}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25c948eae677f1f48abc45c6accfb9d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.AI.Shared.Stimuli.GunshotEmitter
---- !u!4 &1387922892829675982 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8980334540524931429, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-  m_PrefabInstance: {fileID: 8062123016778553515}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4287199228525574400 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6097129323939914155, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-  m_PrefabInstance: {fileID: 8062123016778553515}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3678a3ddb3464824d898b22dab1d56b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Combat.ProjectileWeapon
---- !u!114 &6441815004164223577 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3929257318317517554, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-  m_PrefabInstance: {fileID: 8062123016778553515}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineImpulseSource
---- !u!4 &6828255383054695353 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3540036276890215186, guid: 43c89260e4a72aa4fbbf7d8cf91d5327, type: 3}
-  m_PrefabInstance: {fileID: 8062123016778553515}
-  m_PrefabAsset: {fileID: 0}

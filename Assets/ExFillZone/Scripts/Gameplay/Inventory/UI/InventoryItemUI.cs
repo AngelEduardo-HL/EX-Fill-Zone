@@ -36,7 +36,9 @@ namespace ExFillZone.Gameplay.Inventory
                 itemName.text = item.Definition.DisplayName;
 
             if (quantityText != null)
-                quantityText.text = item.Quantity > 1 ? item.Quantity.ToString() : "";
+                quantityText.text = item.Definition.Category == ItemCategory.Magazine ? $"{item.RoundCount}/{item.Definition.MagazineCapacity}" :
+                    item.Definition is ArmorDefinition && item.Definition.MaxDurability > 0f ? $"{Mathf.RoundToInt(Mathf.Clamp01(item.Durability / item.Definition.MaxDurability) * 100f)}%" :
+                    item.Definition.Category == ItemCategory.Ammunition || (item.Definition.IsMedical && item.Definition.MaxStack > 1) || item.Quantity > 1 ? item.Quantity.ToString() : "";
         }
 
         public void SetIconRotation(bool rotated)
@@ -68,6 +70,11 @@ namespace ExFillZone.Gameplay.Inventory
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (eventData.button == PointerEventData.InputButton.Right)
+            {
+                dragController?.OnMagazineRightClicked(this);
+                return;
+            }
             if (eventData.button != PointerEventData.InputButton.Left) return;
 
             dragController?.OnItemClicked(this);
