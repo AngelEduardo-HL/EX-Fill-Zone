@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 392881972507827223}
-  m_Mesh: {fileID: -7699666271181864620, guid: a7e957c3ecc5a9040ade918ff471d0ec, type: 3}
+  m_Mesh: {fileID: -7699666271181864620, guid: ef8e15d677dc9a1478d9cefa277c9317, type: 3}
 --- !u!23 &503263150278299853
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -124,8 +124,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.78, y: 0.00000047684}
-  m_SizeDelta: {x: 6.999, y: 3.999}
+  m_AnchoredPosition: {x: 0, y: 1.5301524}
+  m_SizeDelta: {x: 12.061, y: 6.891}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1572817590615589054
 CanvasRenderer:
@@ -182,13 +182,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 3.5
-  m_fontSizeBase: 1
+  m_fontSize: 4
+  m_fontSizeBase: 4
   m_fontWeight: 400
-  m_enableAutoSizing: 1
+  m_enableAutoSizing: 0
   m_fontSizeMin: 1
   m_fontSizeMax: 800
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -238,7 +238,7 @@ GameObject:
   - component: {fileID: 8067493572511293654}
   - component: {fileID: 809000437805387897}
   m_Layer: 0
-  m_Name: LootCrate
+  m_Name: LootCrate_Mid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -276,7 +276,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExFillZone.Gameplay.Loot.LootCrate
   minMoney: 100
   maxMoney: 500
-  lootTable: {fileID: 11400000, guid: a5b13331c1014b25b61caa897182ef08, type: 2}
+  lootTable: {fileID: 11400000, guid: a5b13331c1014b25b61caa897182ef09, type: 2}
   containerNameOverride: 
   giveMoneyOnOpen: 0
   lid: {fileID: 7915428038689113532}
@@ -409,7 +409,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7927421556113476921}
-  m_Mesh: {fileID: 5764782835316196478, guid: a7e957c3ecc5a9040ade918ff471d0ec, type: 3}
+  m_Mesh: {fileID: -8139834098517242407, guid: ef8e15d677dc9a1478d9cefa277c9317, type: 3}
 --- !u!23 &8431626458375695596
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -511,8 +511,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5526066, y: 0.8061217, z: 1.8410149}
-  m_Center: {x: -1.4210855e-14, y: 0.5000001, z: 0.39999783}
+  m_Size: {x: 1.5526066, y: 0.8061217, z: 2.641015}
+  m_Center: {x: 0, y: 0.5000001, z: 0.7999978}
 --- !u!114 &9059800234934083253
 MonoBehaviour:
   m_ObjectHideFlags: 0
